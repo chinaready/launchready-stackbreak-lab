@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-16T01:40:02Z",
+  "generatedAt": "2026-11-23T02:24:20Z",
   "environment": {
     "cloudProvider": "Alibaba Cloud",
     "cloudRegion": "cn-beijing-h",
@@ -13,9 +13,9 @@
       "path": "frontend",
       "endpoint": "https://steady-marshmallow-cb991f.netlify.app/",
       "httpCode": "200",
-      "totalSec": 1.057344,
+      "totalSec": 0.982404,
       "curlExit": 0,
-      "verdict": "Degraded"
+      "verdict": "Reachable"
     },
     {
       "id": "image-cdn",
@@ -24,7 +24,7 @@
       "path": "frontend",
       "endpoint": "https://steady-marshmallow-cb991f.netlify.app/.netlify/images?url=%2Fphoto.png&w=160",
       "httpCode": "200",
-      "totalSec": 1.130352,
+      "totalSec": 1.100228,
       "curlExit": 0,
       "verdict": "Degraded"
     },
@@ -35,7 +35,7 @@
       "path": "frontend",
       "endpoint": "https://steady-marshmallow-cb991f.netlify.app/old-report",
       "httpCode": "301",
-      "totalSec": 0.592843,
+      "totalSec": 0.503551,
       "curlExit": 0,
       "verdict": "Reachable"
     },
@@ -46,7 +46,7 @@
       "path": "frontend",
       "endpoint": "https://steady-marshmallow-cb991f.netlify.app/api/hello",
       "httpCode": "200",
-      "totalSec": 1.648690,
+      "totalSec": 1.460177,
       "curlExit": 0,
       "verdict": "Degraded"
     },
@@ -57,7 +57,7 @@
       "path": "frontend",
       "endpoint": "https://steady-marshmallow-cb991f.netlify.app/.netlify/functions/hello",
       "httpCode": "200",
-      "totalSec": 1.028935,
+      "totalSec": 1.020997,
       "curlExit": 0,
       "verdict": "Degraded"
     },
@@ -68,7 +68,7 @@
       "path": "frontend",
       "endpoint": "https://steady-marshmallow-cb991f.netlify.app/.netlify/functions/stamp-report",
       "httpCode": "200",
-      "totalSec": 1.667022,
+      "totalSec": 1.690328,
       "curlExit": 0,
       "verdict": "Degraded"
     },
@@ -79,7 +79,7 @@
       "path": "frontend",
       "endpoint": "https://steady-marshmallow-cb991f.netlify.app/banner",
       "httpCode": "200",
-      "totalSec": 1.739792,
+      "totalSec": 1.721804,
       "curlExit": 0,
       "verdict": "Degraded"
     },
@@ -90,7 +90,7 @@
       "path": "frontend",
       "endpoint": "https://steady-marshmallow-cb991f.netlify.app/.netlify/functions/report-background",
       "httpCode": "202",
-      "totalSec": 0.910564,
+      "totalSec": 0.880324,
       "curlExit": 0,
       "verdict": "Reachable"
     },
@@ -101,7 +101,7 @@
       "path": "frontend",
       "endpoint": "https://steady-marshmallow-cb991f.netlify.app/.netlify/functions/scheduled-ping",
       "httpCode": "403",
-      "totalSec": 0.833981,
+      "totalSec": 0.854260,
       "curlExit": 0,
       "verdict": "Reachable"
     },
@@ -112,7 +112,7 @@
       "path": "frontend",
       "endpoint": "https://steady-marshmallow-cb991f.netlify.app/",
       "httpCode": "200",
-      "totalSec": 0.749606,
+      "totalSec": 0.711462,
       "curlExit": 0,
       "verdict": "Reachable"
     },
@@ -123,7 +123,7 @@
       "path": "frontend",
       "endpoint": "https://steady-marshmallow-cb991f.netlify.app/.netlify/identity/settings",
       "httpCode": "200",
-      "totalSec": 0.485375,
+      "totalSec": 0.835881,
       "curlExit": 0,
       "verdict": "Reachable"
     },
@@ -134,7 +134,7 @@
       "path": "backend",
       "endpoint": "https://api.netlify.com/api/v1/user",
       "httpCode": "401",
-      "totalSec": 1.093204,
+      "totalSec": 2.839627,
       "curlExit": 0,
       "verdict": "Degraded"
     },
@@ -145,7 +145,7 @@
       "path": "backend",
       "endpoint": "https://steady-marshmallow-cb991f.netlify.app/.netlify/functions/hello",
       "httpCode": "200",
-      "totalSec": 0.9204,
+      "totalSec": 0.529016,
       "curlExit": 0,
       "verdict": "Reachable"
     },
@@ -156,9 +156,9 @@
       "path": "transport",
       "endpoint": "https://app.netlify.com/",
       "httpCode": "200",
-      "totalSec": 1.242476,
+      "totalSec": 0.375809,
       "curlExit": 0,
-      "verdict": "Degraded"
+      "verdict": "Reachable"
     },
     {
       "id": "api",
@@ -167,9 +167,9 @@
       "path": "transport",
       "endpoint": "https://api.netlify.com/api/v1/",
       "httpCode": "401",
-      "totalSec": 1.048198,
+      "totalSec": 0.935036,
       "curlExit": 0,
-      "verdict": "Degraded"
+      "verdict": "Reachable"
     },
     {
       "id": "www",
@@ -178,7 +178,7 @@
       "path": "transport",
       "endpoint": "https://www.netlify.com/",
       "httpCode": "200",
-      "totalSec": 0.867781,
+      "totalSec": 0.749480,
       "curlExit": 0,
       "verdict": "Reachable"
     },
@@ -189,7 +189,7 @@
       "path": "transport",
       "endpoint": "https://identity.netlify.com/v1/netlify-identity-widget.js",
       "httpCode": "200",
-      "totalSec": 1.645720,
+      "totalSec": 1.212589,
       "curlExit": 0,
       "verdict": "Degraded"
     },
@@ -200,7 +200,7 @@
       "path": "transport",
       "endpoint": "dns:netlify.app",
       "httpCode": "dns",
-      "totalSec": 0.068742,
+      "totalSec": 0.868743,
       "curlExit": 0,
       "verdict": "Reachable"
     },
@@ -211,7 +211,7 @@
       "path": "transport",
       "endpoint": "https://steady-marshmallow-cb991f.netlify.app/",
       "httpCode": "200",
-      "totalSec": 0.717740,
+      "totalSec": 0.574202,
       "curlExit": 0,
       "verdict": "Reachable"
     },
@@ -222,7 +222,7 @@
       "path": "transport",
       "endpoint": "dns:steady-marshmallow-cb991f.netlify.app",
       "httpCode": "dns",
-      "totalSec": 0.018230,
+      "totalSec": 0.020514,
       "curlExit": 0,
       "verdict": "Reachable"
     }
