@@ -1,6 +1,14 @@
 {
-  "generatedAt": "2026-11-23T02:24:18.305Z",
+  "generatedAt": "2026-11-30T03:13:50.722Z",
   "runs": [
+    {
+      "date": "2026-11-30",
+      "total": 13,
+      "blocked": 5,
+      "degraded": 2,
+      "reachable": 6,
+      "pdf": true
+    },
     {
       "date": "2026-11-23",
       "total": 13,

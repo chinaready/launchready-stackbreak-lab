@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-23T02:25:34Z",
+  "generatedAt": "2026-11-30T03:16:29Z",
   "environment": {
     "cloudProvider": "Alibaba Cloud",
     "cloudRegion": "cn-beijing-h",
@@ -23,7 +23,7 @@
       "httpCode": "000",
       "bytes": 0,
       "ttfbSec": 0.000000,
-      "totalSec": 10.001989,
+      "totalSec": 10.002765,
       "throughputMbps": 0.000,
       "verdict": "Blocked"
     },
@@ -31,11 +31,11 @@
       "id": "where",
       "name": "Edge region (/__where)",
       "kind": "endpoint",
-      "url": "https://project-silk-eta-17.vercel.app/__where?t=1795400754",
+      "url": "https://project-silk-eta-17.vercel.app/__where?t=1796008609",
       "httpCode": "000",
       "bytes": 0,
       "ttfbSec": 0.000000,
-      "totalSec": 10.002956,
+      "totalSec": 10.002448,
       "throughputMbps": 0.000,
       "verdict": "Blocked"
     },
@@ -47,7 +47,7 @@
       "httpCode": "000",
       "bytes": 0,
       "ttfbSec": 0.000000,
-      "totalSec": 10.001445,
+      "totalSec": 10.001258,
       "throughputMbps": 0.000,
       "verdict": "Blocked"
     },
@@ -59,7 +59,7 @@
       "httpCode": "000",
       "bytes": 0,
       "ttfbSec": 0.000000,
-      "totalSec": 10.002651,
+      "totalSec": 10.001058,
       "throughputMbps": 0.000,
       "verdict": "Blocked"
     },
@@ -71,7 +71,7 @@
       "httpCode": "000",
       "bytes": 0,
       "ttfbSec": 0.000000,
-      "totalSec": 10.001151,
+      "totalSec": 10.001202,
       "throughputMbps": 0.000,
       "verdict": "Blocked"
     },
@@ -83,7 +83,7 @@
       "httpCode": "000",
       "bytes": 0,
       "ttfbSec": 0.000000,
-      "totalSec": 10.000923,
+      "totalSec": 10.000990,
       "throughputMbps": 0.000,
       "verdict": "Blocked"
     },
@@ -95,7 +95,7 @@
       "httpCode": "000",
       "bytes": 0,
       "ttfbSec": 0.000000,
-      "totalSec": 10.000906,
+      "totalSec": 10.001145,
       "throughputMbps": 0.000,
       "verdict": "Blocked"
     },
@@ -107,7 +107,7 @@
       "httpCode": "000",
       "bytes": 0,
       "ttfbSec": 0.000000,
-      "totalSec": 10.001312,
+      "totalSec": 10.001180,
       "throughputMbps": 0.000,
       "verdict": "Blocked"
     },
@@ -119,7 +119,7 @@
       "httpCode": "000",
       "bytes": 0,
       "ttfbSec": 0.000000,
-      "totalSec": 10.000971,
+      "totalSec": 10.000967,
       "throughputMbps": 0.000,
       "verdict": "Blocked"
     }
