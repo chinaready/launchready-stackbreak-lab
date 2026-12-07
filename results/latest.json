@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T03:11:41Z",
+  "generatedAt": "2026-12-07T03:04:33Z",
   "environment": {
     "cloudProvider": "Alibaba Cloud",
     "cloudRegion": "cn-beijing-h",
@@ -18,9 +18,9 @@
       "tier": "curated",
       "vendor": "google",
       "httpCode": "200",
-      "connectSec": 0.06332,
-      "sslSec": 0.219821,
-      "totalSec": 0.445015,
+      "connectSec": 0.0036,
+      "sslSec": 0.801949,
+      "totalSec": 0.908954,
       "curlExit": 0,
       "dnsResolved": true,
       "verdict": "Reachable"
@@ -36,9 +36,9 @@
       "tier": "curated",
       "vendor": "google",
       "httpCode": "200",
-      "connectSec": 0.002604,
-      "sslSec": 0.133262,
-      "totalSec": 0.287001,
+      "connectSec": 0.064361,
+      "sslSec": 0.168533,
+      "totalSec": 0.398268,
       "curlExit": 0,
       "dnsResolved": true,
       "verdict": "Reachable"
@@ -54,12 +54,12 @@
       "tier": "curated",
       "vendor": "adobe",
       "httpCode": "404",
-      "connectSec": 0.349172,
-      "sslSec": 0.517197,
-      "totalSec": 0.796543,
+      "connectSec": 0.241336,
+      "sslSec": 0.303009,
+      "totalSec": 4.755152,
       "curlExit": 0,
       "dnsResolved": true,
-      "verdict": "Reachable"
+      "verdict": "Blocked"
     },
     {
       "id": "recaptcha",
@@ -72,9 +72,9 @@
       "tier": "curated",
       "vendor": "google",
       "httpCode": "000",
-      "connectSec": 0.032855,
+      "connectSec": 0.004534,
       "sslSec": 0,
-      "totalSec": 0.06629,
+      "totalSec": 0.01998,
       "curlExit": 35,
       "dnsResolved": true,
       "verdict": "Blocked"
@@ -90,9 +90,9 @@
       "tier": "curated",
       "vendor": "auth0",
       "httpCode": "200",
-      "connectSec": 0.439262,
-      "sslSec": 0.735372,
-      "totalSec": 2.763356,
+      "connectSec": 0.348234,
+      "sslSec": 0.493741,
+      "totalSec": 1.411809,
       "curlExit": 0,
       "dnsResolved": true,
       "verdict": "Degraded"
@@ -110,7 +110,7 @@
       "httpCode": "000",
       "connectSec": 0,
       "sslSec": 0,
-      "totalSec": 10.001914,
+      "totalSec": 10.002418,
       "curlExit": 28,
       "dnsResolved": true,
       "verdict": "Blocked"
@@ -126,9 +126,9 @@
       "tier": "curated",
       "vendor": "google",
       "httpCode": "200",
-      "connectSec": 0.002589,
-      "sslSec": 0.15426,
-      "totalSec": 0.343003,
+      "connectSec": 0.003292,
+      "sslSec": 0.098994,
+      "totalSec": 0.213627,
       "curlExit": 0,
       "dnsResolved": true,
       "verdict": "Reachable"
@@ -144,9 +144,9 @@
       "tier": "curated",
       "vendor": "google",
       "httpCode": "200",
-      "connectSec": 0.063269,
-      "sslSec": 0.169619,
-      "totalSec": 0.416168,
+      "connectSec": 0.003854,
+      "sslSec": 0.079273,
+      "totalSec": 0.259765,
       "curlExit": 0,
       "dnsResolved": true,
       "verdict": "Reachable"
@@ -162,10 +162,10 @@
       "tier": "curated",
       "vendor": "google",
       "httpCode": "000",
-      "connectSec": 0,
+      "connectSec": 0.004665,
       "sslSec": 0,
-      "totalSec": 10.001953,
-      "curlExit": 28,
+      "totalSec": 0.018997,
+      "curlExit": 35,
       "dnsResolved": true,
       "verdict": "Blocked"
     },
@@ -180,9 +180,9 @@
       "tier": "curated",
       "vendor": "google",
       "httpCode": "000",
-      "connectSec": 0.060224,
+      "connectSec": 0.067426,
       "sslSec": 0,
-      "totalSec": 0.094073,
+      "totalSec": 0.10303,
       "curlExit": 35,
       "dnsResolved": true,
       "verdict": "Blocked"
@@ -198,9 +198,9 @@
       "tier": "curated",
       "vendor": "vimeo",
       "httpCode": "000",
-      "connectSec": 0.060197,
+      "connectSec": 0.032931,
       "sslSec": 0,
-      "totalSec": 0.096077,
+      "totalSec": 0.047667,
       "curlExit": 35,
       "dnsResolved": true,
       "verdict": "Blocked"
@@ -216,12 +216,12 @@
       "tier": "community",
       "vendor": "stripe",
       "httpCode": "200",
-      "connectSec": 0.264621,
-      "sslSec": 0.354269,
-      "totalSec": 0.86263,
+      "connectSec": 0.32749,
+      "sslSec": 0.459286,
+      "totalSec": 1.317394,
       "curlExit": 0,
       "dnsResolved": true,
-      "verdict": "Reachable"
+      "verdict": "Degraded"
     },
     {
       "id": "sentry-browser",
@@ -234,9 +234,9 @@
       "tier": "community",
       "vendor": "sentry",
       "httpCode": "403",
-      "connectSec": 0.388845,
-      "sslSec": 0.753231,
-      "totalSec": 1.200179,
+      "connectSec": 0.236369,
+      "sslSec": 0.597144,
+      "totalSec": 1.01522,
       "curlExit": 0,
       "dnsResolved": true,
       "verdict": "Degraded"
@@ -248,14 +248,14 @@
       "demoPath": "/stack/fonts-google.html",
       "failedRequests": [],
       "verdict": "Reachable",
-      "screenshotPath": "/results/2026-11-30/screenshots/google-fonts.png"
+      "screenshotPath": "/results/2026-12-07/screenshots/google-fonts.png"
     },
     {
       "id": "material-symbols",
       "demoPath": "/stack/icons-material.html",
       "failedRequests": [],
       "verdict": "Reachable",
-      "screenshotPath": "/results/2026-11-30/screenshots/material-symbols.png"
+      "screenshotPath": "/results/2026-12-07/screenshots/material-symbols.png"
     },
     {
       "id": "adobe-typekit",
@@ -264,7 +264,7 @@
         "https://use.typekit.net/abcdefg.css"
       ],
       "verdict": "Degraded",
-      "screenshotPath": "/results/2026-11-30/screenshots/adobe-typekit.png"
+      "screenshotPath": "/results/2026-12-07/screenshots/adobe-typekit.png"
     },
     {
       "id": "recaptcha",
@@ -273,35 +273,35 @@
         "https://www.google.com/recaptcha/api.js"
       ],
       "verdict": "Blocked",
-      "screenshotPath": "/results/2026-11-30/screenshots/recaptcha.png"
+      "screenshotPath": "/results/2026-12-07/screenshots/recaptcha.png"
     },
     {
       "id": "auth0",
       "demoPath": "/stack/auth0-lock.html",
       "failedRequests": [],
       "verdict": "Reachable",
-      "screenshotPath": "/results/2026-11-30/screenshots/auth0.png"
+      "screenshotPath": "/results/2026-12-07/screenshots/auth0.png"
     },
     {
       "id": "google-signin",
       "demoPath": "/stack/google-signin.html",
       "failedRequests": [],
       "verdict": "Blocked",
-      "screenshotPath": "/results/2026-11-30/screenshots/google-signin.png"
+      "screenshotPath": "/results/2026-12-07/screenshots/google-signin.png"
     },
     {
       "id": "gtm",
       "demoPath": "/stack/gtm.html",
       "failedRequests": [],
       "verdict": "Reachable",
-      "screenshotPath": "/results/2026-11-30/screenshots/gtm.png"
+      "screenshotPath": "/results/2026-12-07/screenshots/gtm.png"
     },
     {
       "id": "ga4",
       "demoPath": "/stack/ga4.html",
       "failedRequests": [],
       "verdict": "Reachable",
-      "screenshotPath": "/results/2026-11-30/screenshots/ga4.png"
+      "screenshotPath": "/results/2026-12-07/screenshots/ga4.png"
     },
     {
       "id": "youtube",
@@ -310,21 +310,25 @@
         "https://www.youtube.com/embed/aqz-KE-bpKQ"
       ],
       "verdict": "Blocked",
-      "screenshotPath": "/results/2026-11-30/screenshots/youtube.png"
+      "screenshotPath": "/results/2026-12-07/screenshots/youtube.png"
     },
     {
       "id": "google-maps",
       "demoPath": "/stack/google-maps.html",
-      "failedRequests": [],
+      "failedRequests": [
+        "https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&callback=initMap"
+      ],
       "verdict": "Blocked",
-      "screenshotPath": "/results/2026-11-30/screenshots/google-maps.png"
+      "screenshotPath": "/results/2026-12-07/screenshots/google-maps.png"
     },
     {
       "id": "vimeo",
       "demoPath": "/stack/vimeo-embed.html",
-      "failedRequests": [],
+      "failedRequests": [
+        "https://player.vimeo.com/video/76979871"
+      ],
       "verdict": "Blocked",
-      "screenshotPath": "/results/2026-11-30/screenshots/vimeo.png"
+      "screenshotPath": "/results/2026-12-07/screenshots/vimeo.png"
     }
   ]
 }
