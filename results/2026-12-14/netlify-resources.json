@@ -1,0 +1,183 @@
+{
+  "generatedAt": "2026-12-14T09:55:02Z",
+  "environment": {
+    "cloudProvider": "Alibaba Cloud",
+    "cloudRegion": "cn-beijing-h",
+    "runnerHost": "launchready.cn"
+  },
+  "edge": {
+    "serverRegion": "aws-ap-southeast-1",
+    "geo": {
+      "city": "Beijing",
+      "country": {
+        "code": "CN",
+        "name": "China"
+      },
+      "subdivision": {
+        "code": "BJ",
+        "name": "Beijing"
+      },
+      "timezone": "Asia/Shanghai",
+      "latitude": 39.911,
+      "longitude": 116.395
+    }
+  },
+  "resources": [
+    {
+      "id": "doc",
+      "name": "HTML document",
+      "kind": "endpoint",
+      "url": "https://steady-marshmallow-cb991f.netlify.app/",
+      "httpCode": "200",
+      "bytes": 16091,
+      "ttfbSec": 0.622713,
+      "totalSec": 0.697754,
+      "throughputMbps": 0.184,
+      "verdict": "Reachable"
+    },
+    {
+      "id": "where",
+      "name": "Edge region (/__where)",
+      "kind": "endpoint",
+      "url": "https://steady-marshmallow-cb991f.netlify.app/__where?t=1797242103",
+      "httpCode": "200",
+      "bytes": 384,
+      "ttfbSec": 0.236751,
+      "totalSec": 0.236844,
+      "throughputMbps": 0.013,
+      "verdict": "Reachable"
+    },
+    {
+      "id": "fn-hello",
+      "name": "Function (hello)",
+      "kind": "endpoint",
+      "url": "https://steady-marshmallow-cb991f.netlify.app/.netlify/functions/hello",
+      "httpCode": "200",
+      "bytes": 97,
+      "ttfbSec": 0.497395,
+      "totalSec": 0.502697,
+      "throughputMbps": 0.002,
+      "verdict": "Reachable"
+    },
+    {
+      "id": "edge",
+      "name": "Edge Function (banner)",
+      "kind": "endpoint",
+      "url": "https://steady-marshmallow-cb991f.netlify.app/banner",
+      "httpCode": "200",
+      "bytes": 129,
+      "ttfbSec": 0.250336,
+      "totalSec": 0.250508,
+      "throughputMbps": 0.004,
+      "verdict": "Reachable"
+    },
+    {
+      "id": "identity-js",
+      "name": "Identity widget JS",
+      "kind": "endpoint",
+      "url": "https://identity.netlify.com/v1/netlify-identity-widget.js",
+      "httpCode": "200",
+      "bytes": 240416,
+      "ttfbSec": 0.224389,
+      "totalSec": 0.578369,
+      "throughputMbps": 3.325,
+      "verdict": "Reachable"
+    },
+    {
+      "id": "img-400",
+      "name": "Image CDN w=400",
+      "kind": "image-cdn",
+      "url": "https://steady-marshmallow-cb991f.netlify.app/.netlify/images?url=%2Fassets%2Fscene-2400.png&w=400",
+      "httpCode": "200",
+      "bytes": 274021,
+      "ttfbSec": 1.104947,
+      "totalSec": 1.494141,
+      "throughputMbps": 1.467,
+      "verdict": "Degraded"
+    },
+    {
+      "id": "img-800",
+      "name": "Image CDN w=800",
+      "kind": "image-cdn",
+      "url": "https://steady-marshmallow-cb991f.netlify.app/.netlify/images?url=%2Fassets%2Fscene-2400.png&w=800",
+      "httpCode": "200",
+      "bytes": 749717,
+      "ttfbSec": 0.964914,
+      "totalSec": 1.636960,
+      "throughputMbps": 3.664,
+      "verdict": "Degraded"
+    },
+    {
+      "id": "img-1600webp",
+      "name": "Image CDN w=1600 webp",
+      "kind": "image-cdn",
+      "url": "https://steady-marshmallow-cb991f.netlify.app/.netlify/images?url=%2Fassets%2Fscene-2400.png&w=1600&fm=webp",
+      "httpCode": "200",
+      "bytes": 48636,
+      "ttfbSec": 0.716644,
+      "totalSec": 0.869141,
+      "throughputMbps": 0.448,
+      "verdict": "Reachable"
+    },
+    {
+      "id": "img-2400avif",
+      "name": "Image CDN w=2400 avif",
+      "kind": "image-cdn",
+      "url": "https://steady-marshmallow-cb991f.netlify.app/.netlify/images?url=%2Fassets%2Fscene-2400.png&w=2400&fm=avif",
+      "httpCode": "200",
+      "bytes": 77225,
+      "ttfbSec": 1.170546,
+      "totalSec": 1.420158,
+      "throughputMbps": 0.435,
+      "verdict": "Degraded"
+    },
+    {
+      "id": "raw-1mb",
+      "name": "Raw asset ~1 MB",
+      "kind": "raw",
+      "url": "https://steady-marshmallow-cb991f.netlify.app/assets/weight-1mb.png",
+      "httpCode": "200",
+      "bytes": 999063,
+      "ttfbSec": 0.599514,
+      "totalSec": 1.363455,
+      "throughputMbps": 5.862,
+      "verdict": "Degraded"
+    },
+    {
+      "id": "raw-3mb",
+      "name": "Raw asset ~3 MB",
+      "kind": "raw",
+      "url": "https://steady-marshmallow-cb991f.netlify.app/assets/weight-3mb.png",
+      "httpCode": "200",
+      "bytes": 3073303,
+      "ttfbSec": 0.579334,
+      "totalSec": 1.314209,
+      "throughputMbps": 18.708,
+      "verdict": "Degraded"
+    },
+    {
+      "id": "raw-6mb",
+      "name": "Raw asset ~6 MB",
+      "kind": "raw",
+      "url": "https://steady-marshmallow-cb991f.netlify.app/assets/weight-6mb.png",
+      "httpCode": "200",
+      "bytes": 6000130,
+      "ttfbSec": 0.721143,
+      "totalSec": 1.666823,
+      "throughputMbps": 28.798,
+      "verdict": "Degraded"
+    },
+    {
+      "id": "raw-source",
+      "name": "Raw source 2400",
+      "kind": "raw",
+      "url": "https://steady-marshmallow-cb991f.netlify.app/assets/scene-2400.png",
+      "httpCode": "200",
+      "bytes": 2663877,
+      "ttfbSec": 0.498326,
+      "totalSec": 1.185939,
+      "throughputMbps": 17.970,
+      "verdict": "Degraded"
+    }
+  ]
+}

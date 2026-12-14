@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T03:07:01Z",
+  "generatedAt": "2026-12-14T09:55:19Z",
   "environment": {
     "cloudProvider": "Alibaba Cloud",
     "cloudRegion": "cn-beijing-h",
@@ -18,7 +18,7 @@
       "path": "frontend",
       "endpoint": "https://project-silk-eta-17.vercel.app/",
       "httpCode": "000",
-      "totalSec": 10.001821,
+      "totalSec": 10.002354,
       "curlExit": 28,
       "verdict": "Blocked"
     },
@@ -29,7 +29,7 @@
       "path": "frontend",
       "endpoint": "https://project-silk-eta-17.vercel.app/old-report",
       "httpCode": "000",
-      "totalSec": 10.002035,
+      "totalSec": 10.001859,
       "curlExit": 28,
       "verdict": "Blocked"
     },
@@ -40,7 +40,7 @@
       "path": "frontend",
       "endpoint": "https://project-silk-eta-17.vercel.app/probe-hello",
       "httpCode": "000",
-      "totalSec": 10.002395,
+      "totalSec": 10.002483,
       "curlExit": 28,
       "verdict": "Blocked"
     },
@@ -51,7 +51,7 @@
       "path": "frontend",
       "endpoint": "https://project-silk-eta-17.vercel.app/api/hello",
       "httpCode": "000",
-      "totalSec": 10.002393,
+      "totalSec": 10.002190,
       "curlExit": 28,
       "verdict": "Blocked"
     },
@@ -62,7 +62,7 @@
       "path": "frontend",
       "endpoint": "https://project-silk-eta-17.vercel.app/api/stamp-report",
       "httpCode": "000",
-      "totalSec": 10.002361,
+      "totalSec": 10.002809,
       "curlExit": 28,
       "verdict": "Blocked"
     },
@@ -73,7 +73,7 @@
       "path": "frontend",
       "endpoint": "https://project-silk-eta-17.vercel.app/api/kv-ping",
       "httpCode": "000",
-      "totalSec": 10.002155,
+      "totalSec": 10.002593,
       "curlExit": 28,
       "verdict": "Blocked"
     },
@@ -84,7 +84,7 @@
       "path": "frontend",
       "endpoint": "https://project-silk-eta-17.vercel.app/banner",
       "httpCode": "000",
-      "totalSec": 10.001923,
+      "totalSec": 10.002303,
       "curlExit": 28,
       "verdict": "Blocked"
     },
@@ -95,8 +95,8 @@
       "path": "frontend",
       "endpoint": "https://project-silk-eta-17.vercel.app/api/cron-ping",
       "httpCode": "000",
-      "totalSec": 10.001595,
-      "curlExit": 28,
+      "totalSec": 0.044640,
+      "curlExit": 7,
       "verdict": "Blocked"
     },
     {
@@ -107,7 +107,7 @@
       "endpoint": "https://project-silk-eta-17.vercel.app/",
       "httpCode": "000",
       "totalSec": 0,
-      "curlExit": 28,
+      "curlExit": 7,
       "verdict": "Blocked"
     },
     {
@@ -116,10 +116,10 @@
       "product": "Vercel API",
       "path": "backend",
       "endpoint": "https://api.vercel.com/v2/user",
-      "httpCode": "200",
-      "totalSec": 0.603339,
-      "curlExit": 0,
-      "verdict": "Reachable"
+      "httpCode": "neterr",
+      "totalSec": 10.53746,
+      "curlExit": 1,
+      "verdict": "Blocked"
     },
     {
       "id": "kv-rest",
@@ -128,7 +128,7 @@
       "path": "backend",
       "endpoint": "https://usable-dogfish-69708.upstash.io/get/china-probe",
       "httpCode": "neterr",
-      "totalSec": 0.136836,
+      "totalSec": 0.284572,
       "curlExit": 1,
       "verdict": "Blocked"
     },
@@ -139,7 +139,7 @@
       "path": "backend",
       "endpoint": "https://blob.vercel-storage.com?prefix=field-reports%2F&limit=1",
       "httpCode": "200",
-      "totalSec": 1.205612,
+      "totalSec": 1.369912,
       "curlExit": 0,
       "verdict": "Degraded"
     },
@@ -150,7 +150,7 @@
       "path": "backend",
       "endpoint": "https://project-silk-eta-17.vercel.app/api/hello",
       "httpCode": "neterr",
-      "totalSec": 0.282131,
+      "totalSec": 1.087863,
       "curlExit": 1,
       "verdict": "Blocked"
     },
@@ -161,7 +161,7 @@
       "path": "transport",
       "endpoint": "https://vercel.com/",
       "httpCode": "200",
-      "totalSec": 0.584297,
+      "totalSec": 0.754595,
       "curlExit": 0,
       "verdict": "Reachable"
     },
@@ -171,10 +171,10 @@
       "product": "Vercel API",
       "path": "transport",
       "endpoint": "https://api.vercel.com/",
-      "httpCode": "308",
-      "totalSec": 0.294645,
-      "curlExit": 0,
-      "verdict": "Reachable"
+      "httpCode": "000",
+      "totalSec": 10.001433,
+      "curlExit": 28,
+      "verdict": "Blocked"
     },
     {
       "id": "vitals",
@@ -183,7 +183,7 @@
       "path": "transport",
       "endpoint": "https://vitals.vercel-insights.com/",
       "httpCode": "302",
-      "totalSec": 0.790362,
+      "totalSec": 0.877625,
       "curlExit": 0,
       "verdict": "Reachable"
     },
@@ -194,7 +194,7 @@
       "path": "transport",
       "endpoint": "dns:vercel.app",
       "httpCode": "dns",
-      "totalSec": 0.044404,
+      "totalSec": 0.036535,
       "curlExit": 0,
       "verdict": "Reachable"
     },
@@ -205,8 +205,8 @@
       "path": "transport",
       "endpoint": "https://project-silk-eta-17.vercel.app/",
       "httpCode": "000",
-      "totalSec": 10.001909,
-      "curlExit": 28,
+      "totalSec": 0.008521,
+      "curlExit": 7,
       "verdict": "Blocked"
     },
     {
@@ -216,7 +216,7 @@
       "path": "transport",
       "endpoint": "dns:project-silk-eta-17.vercel.app",
       "httpCode": "dns",
-      "totalSec": 0.042953,
+      "totalSec": 0.017691,
       "curlExit": 0,
       "verdict": "Reachable"
     }
