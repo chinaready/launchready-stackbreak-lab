@@ -1,0 +1,224 @@
+{
+  "generatedAt": "2026-12-21T00:59:55Z",
+  "environment": {
+    "cloudProvider": "Alibaba Cloud",
+    "cloudRegion": "cn-beijing-h",
+    "runnerHost": "launchready.cn"
+  },
+  "demoSiteUrl": "https://project-silk-eta-17.vercel.app",
+  "storage": {
+    "blobRegion": "unknown",
+    "redisRegion": "unknown"
+  },
+  "probes": [
+    {
+      "id": "cdn",
+      "name": "Static hosting (CDN)",
+      "product": "Hosting / CDN",
+      "path": "frontend",
+      "endpoint": "https://project-silk-eta-17.vercel.app/",
+      "httpCode": "000",
+      "totalSec": 10.002778,
+      "curlExit": 28,
+      "verdict": "Blocked"
+    },
+    {
+      "id": "redirect",
+      "name": "Redirect rule (301)",
+      "product": "Redirects & rewrites",
+      "path": "frontend",
+      "endpoint": "https://project-silk-eta-17.vercel.app/old-report",
+      "httpCode": "000",
+      "totalSec": 10.002535,
+      "curlExit": 28,
+      "verdict": "Blocked"
+    },
+    {
+      "id": "rewrite",
+      "name": "Rewrite to function (200)",
+      "product": "Redirects & rewrites",
+      "path": "frontend",
+      "endpoint": "https://project-silk-eta-17.vercel.app/probe-hello",
+      "httpCode": "000",
+      "totalSec": 10.002207,
+      "curlExit": 28,
+      "verdict": "Blocked"
+    },
+    {
+      "id": "fn-hello",
+      "name": "Function helloProbe",
+      "product": "Functions",
+      "path": "frontend",
+      "endpoint": "https://project-silk-eta-17.vercel.app/api/hello",
+      "httpCode": "000",
+      "totalSec": 10.002337,
+      "curlExit": 28,
+      "verdict": "Blocked"
+    },
+    {
+      "id": "fn-blob",
+      "name": "Function + Blob stamp",
+      "product": "Blob",
+      "path": "frontend",
+      "endpoint": "https://project-silk-eta-17.vercel.app/api/stamp-report",
+      "httpCode": "000",
+      "totalSec": 10.002498,
+      "curlExit": 28,
+      "verdict": "Blocked"
+    },
+    {
+      "id": "fn-kv",
+      "name": "Function + KV ping",
+      "product": "KV",
+      "path": "frontend",
+      "endpoint": "https://project-silk-eta-17.vercel.app/api/kv-ping",
+      "httpCode": "000",
+      "totalSec": 10.002403,
+      "curlExit": 28,
+      "verdict": "Blocked"
+    },
+    {
+      "id": "edge-banner",
+      "name": "Edge Middleware banner",
+      "product": "Edge Middleware",
+      "path": "frontend",
+      "endpoint": "https://project-silk-eta-17.vercel.app/banner",
+      "httpCode": "000",
+      "totalSec": 10.002418,
+      "curlExit": 28,
+      "verdict": "Blocked"
+    },
+    {
+      "id": "cron",
+      "name": "Cron endpoint",
+      "product": "Cron Jobs",
+      "path": "frontend",
+      "endpoint": "https://project-silk-eta-17.vercel.app/api/cron-ping",
+      "httpCode": "000",
+      "totalSec": 10.001866,
+      "curlExit": 28,
+      "verdict": "Blocked"
+    },
+    {
+      "id": "headers",
+      "name": "Custom response header",
+      "product": "Headers",
+      "path": "frontend",
+      "endpoint": "https://project-silk-eta-17.vercel.app/",
+      "httpCode": "000",
+      "totalSec": 0,
+      "curlExit": 28,
+      "verdict": "Blocked"
+    },
+    {
+      "id": "api-user",
+      "name": "API current user",
+      "product": "Vercel API",
+      "path": "backend",
+      "endpoint": "https://api.vercel.com/v2/user",
+      "httpCode": "neterr",
+      "totalSec": 10.55014,
+      "curlExit": 1,
+      "verdict": "Blocked"
+    },
+    {
+      "id": "kv-rest",
+      "name": "KV REST get",
+      "product": "KV",
+      "path": "backend",
+      "endpoint": "https://usable-dogfish-69708.upstash.io/get/china-probe",
+      "httpCode": "neterr",
+      "totalSec": 0.137189,
+      "curlExit": 1,
+      "verdict": "Blocked"
+    },
+    {
+      "id": "blob-rest",
+      "name": "Blob REST list",
+      "product": "Blob",
+      "path": "backend",
+      "endpoint": "https://blob.vercel-storage.com?prefix=field-reports%2F&limit=1",
+      "httpCode": "200",
+      "totalSec": 1.519731,
+      "curlExit": 0,
+      "verdict": "Degraded"
+    },
+    {
+      "id": "server-invoke",
+      "name": "Server -> Function invoke",
+      "product": "Functions",
+      "path": "backend",
+      "endpoint": "https://project-silk-eta-17.vercel.app/api/hello",
+      "httpCode": "neterr",
+      "totalSec": 0.282691,
+      "curlExit": 1,
+      "verdict": "Blocked"
+    },
+    {
+      "id": "www",
+      "name": "Marketing site",
+      "product": "Dashboard",
+      "path": "transport",
+      "endpoint": "https://vercel.com/",
+      "httpCode": "200",
+      "totalSec": 0.701288,
+      "curlExit": 0,
+      "verdict": "Reachable"
+    },
+    {
+      "id": "api",
+      "name": "REST API",
+      "product": "Vercel API",
+      "path": "transport",
+      "endpoint": "https://api.vercel.com/",
+      "httpCode": "000",
+      "totalSec": 10.002329,
+      "curlExit": 28,
+      "verdict": "Blocked"
+    },
+    {
+      "id": "vitals",
+      "name": "Analytics infra",
+      "product": "Analytics",
+      "path": "transport",
+      "endpoint": "https://vitals.vercel-insights.com/",
+      "httpCode": "302",
+      "totalSec": 0.882967,
+      "curlExit": 0,
+      "verdict": "Reachable"
+    },
+    {
+      "id": "dns-vercel",
+      "name": "DNS vercel.app",
+      "product": "DNS",
+      "path": "transport",
+      "endpoint": "dns:vercel.app",
+      "httpCode": "dns",
+      "totalSec": 0.033159,
+      "curlExit": 0,
+      "verdict": "Reachable"
+    },
+    {
+      "id": "site-edge",
+      "name": "Deployed site edge",
+      "product": "Hosting / CDN",
+      "path": "transport",
+      "endpoint": "https://project-silk-eta-17.vercel.app/",
+      "httpCode": "000",
+      "totalSec": 10.002215,
+      "curlExit": 28,
+      "verdict": "Blocked"
+    },
+    {
+      "id": "dns-site",
+      "name": "DNS site host",
+      "product": "DNS",
+      "path": "transport",
+      "endpoint": "dns:project-silk-eta-17.vercel.app",
+      "httpCode": "dns",
+      "totalSec": 0.018443,
+      "curlExit": 0,
+      "verdict": "Reachable"
+    }
+  ]
+}
