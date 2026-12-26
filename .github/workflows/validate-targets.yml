@@ -1,24 +1,36 @@
 name: validate-targets
 
-# Dependency-free validation (pure Node) — safe on GitHub-hosted runners.
+# Runs validation, unit tests, deterministic Playwright UI specs, and the
+# multi-viewport DS audit on GitHub-hosted runners.
 on:
   push:
+    branches: [main]
     paths:
-      - 'probe/targets.json'
-      - 'probe/targets-community.json'
-      - 'probe/targets.schema.json'
-      - 'probe/targets.schema.md'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'playwright.config.ts'
+      - 'probe/**'
       - 'scripts/*.mjs'
-      - 'tests/unit/**'
+      - 'tests/**'
+      - 'index.html'
+      - 'stack/**'
+      - 'product/**'
+      - 'trends/**'
+      - 'public/**'
       - '.github/workflows/validate-targets.yml'
   pull_request:
     paths:
-      - 'probe/targets.json'
-      - 'probe/targets-community.json'
-      - 'probe/targets.schema.json'
-      - 'probe/targets.schema.md'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'playwright.config.ts'
+      - 'probe/**'
       - 'scripts/*.mjs'
-      - 'tests/unit/**'
+      - 'tests/**'
+      - 'index.html'
+      - 'stack/**'
+      - 'product/**'
+      - 'trends/**'
+      - 'public/**'
       - '.github/workflows/validate-targets.yml'
 
 jobs:
@@ -29,7 +41,21 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 20
+          cache: 'npm'
+      - name: Install dependencies
+        run: npm ci
       - name: Validate registries
         run: npm run validate:targets
       - name: Unit tests
         run: npm run test:unit
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run Playwright UI specs & DS audit
+        run: |
+          set -euo pipefail
+          node scripts/serve.mjs > /tmp/sbl-serve.log 2>&1 &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID 2>/dev/null || true" EXIT
+          sleep 1
+          npx playwright test tests/playwright/ia.spec.ts tests/playwright/beijing-view.spec.ts tests/playwright/trends.spec.ts
+          node scripts/audit-theme.mjs
