@@ -56,9 +56,9 @@
   <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png" />
   <link rel="manifest" href="../assets/brand/site.webmanifest" />
   <meta name="theme-color" content="#0C1E3E" />
-  <link rel="stylesheet" href="../assets/chinaready.css?v=20261226b" />
-  <link rel="stylesheet" href="../assets/lab.css?v=20261226b" />
-  <link rel="stylesheet" href="../assets/theme.css?v=20261226b" />
+  <link rel="stylesheet" href="../assets/chinaready.css?v=20261226c" />
+  <link rel="stylesheet" href="../assets/lab.css?v=20261226c" />
+  <link rel="stylesheet" href="../assets/theme.css?v=20261226c" />
 </head>
 <body>
   <header class="site-header">
@@ -225,7 +225,7 @@
     </div>
   </footer>
 
-  <script src="../assets/categories.js?v=20261226b"></script>
+  <script src="../assets/categories.js?v=20261226c"></script>
   <script>
     (function () {
       var FALLBACK_LABELS = {
@@ -275,8 +275,8 @@
         return td;
       }
 
-      // Conclusion-first totals: one stat card per verdict that occurs.
-      function summaryBand(items) {
+      // Conclusion-first totals: one stat card per verdict that occurs, plus awaiting run if catalog grew.
+      function summaryBand(items, pendingCount) {
         var counts = {};
         items.forEach(function (s) { counts[s.verdict] = (counts[s.verdict] || 0) + 1; });
         var band = el('div', null, 'verdict-summary');
@@ -289,6 +289,12 @@
           item.appendChild(el('span', v, 'verdict ' + v));
           band.appendChild(item);
         });
+        if (pendingCount > 0) {
+          var pend = el('div', null, 'vs-item');
+          pend.appendChild(el('span', String(pendingCount), 'vs-count'));
+          pend.appendChild(el('span', 'awaiting run', 'verdict is-pending'));
+          band.appendChild(pend);
+        }
         return band;
       }
 
@@ -307,10 +313,16 @@
         });
       }
 
-      function renderServices(data) {
+      function renderServices(data, curated, community) {
         var root = document.getElementById('results-root');
         var services = data.services || [];
-        if (services.length) root.appendChild(summaryBand(services));
+        var seen = {};
+        services.forEach(function (s) { seen[s.id] = true; });
+        var catalog = ((curated && curated.services) || []).concat((community && community.services) || []);
+        var catalogIds = {};
+        catalog.forEach(function (s) { if (s && s.id) catalogIds[s.id] = true; });
+        var pendingCount = Object.keys(catalogIds).filter(function (id) { return !seen[id]; }).length;
+        if (services.length) root.appendChild(summaryBand(services, pendingCount));
         var maxSec = services.reduce(function (m, s) { return Math.max(m, Number(s.totalSec) || 0); }, 0);
         var byCat = {};
         services.forEach(function (s) { (byCat[s.category] = byCat[s.category] || []).push(s); });
@@ -401,12 +413,21 @@
         b.textContent = 'Sample data — not a real measurement. The first mainland run will replace this.';
       }
 
-      fetch('/results/latest.json', { cache: 'no-store' })
-        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-        .then(function (data) {
+      Promise.all([
+        fetch('/results/latest.json', { cache: 'no-store' })
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }),
+        fetch('/probe/targets.json', { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .catch(function () { return null; }),
+        fetch('/probe/targets-community.json', { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .catch(function () { return null; })
+      ])
+        .then(function (res) {
+          var data = res[0];
           if (data.sample) showSampleBanner();
           renderEnv(data);
-          renderServices(data);
+          renderServices(data, res[1], res[2]);
           renderBrowser(data);
         })
         .catch(function (err) {
@@ -416,10 +437,10 @@
         });
     })();
   </script>
-  <script src="../assets/firebase-results.js?v=20261226b"></script>
-  <script src="../assets/netlify-results.js?v=20261226b"></script>
-  <script src="../assets/netlify-latency.js?v=20261226b"></script>
-  <script src="../assets/vercel-results.js?v=20261226b"></script>
-  <script src="../assets/vercel-latency.js?v=20261226b"></script>
+  <script src="../assets/firebase-results.js?v=20261226c"></script>
+  <script src="../assets/netlify-results.js?v=20261226c"></script>
+  <script src="../assets/netlify-latency.js?v=20261226c"></script>
+  <script src="../assets/vercel-results.js?v=20261226c"></script>
+  <script src="../assets/vercel-latency.js?v=20261226c"></script>
 </body>
 </html>

@@ -56,10 +56,10 @@
   <link rel="apple-touch-icon" href="../public/assets/brand/apple-touch-icon.png" />
   <link rel="manifest" href="../public/assets/brand/site.webmanifest" />
   <meta name="theme-color" content="#0C1E3E" />
-  <link rel="stylesheet" href="../public/assets/chinaready.css?v=20261226b" />
-  <link rel="stylesheet" href="../public/assets/lab.css?v=20261226b" />
-  <link rel="stylesheet" href="../public/assets/home.css?v=20261226b" />
-  <link rel="stylesheet" href="../public/assets/theme.css?v=20261226b" />
+  <link rel="stylesheet" href="../public/assets/chinaready.css?v=20261226c" />
+  <link rel="stylesheet" href="../public/assets/lab.css?v=20261226c" />
+  <link rel="stylesheet" href="../public/assets/home.css?v=20261226c" />
+  <link rel="stylesheet" href="../public/assets/theme.css?v=20261226c" />
 </head>
 <body class="home">
   <header class="site-header">
@@ -98,9 +98,11 @@
           <a class="btn btn--ghost" href="/product/">Whole-stack products</a>
         </div>
         <div class="hero__stats reveal" data-delay="4">
-          <div class="stat"><span class="stat__num" data-count="total">—</span><span class="stat__label">dependencies probed</span></div>
+          <div class="stat"><span class="stat__num" data-count="catalog-total">—</span><span class="stat__label">dependencies tracked</span></div>
           <div class="stat"><span class="stat__num" data-count="blocked">—</span><span class="stat__label">blocked from Beijing</span></div>
-          <div class="stat"><span class="stat__num" data-count="reachable">—</span><span class="stat__label">still reachable</span></div>
+          <div class="stat"><span class="stat__num" data-count="degraded">—</span><span class="stat__label">degraded (1&ndash;3s)</span></div>
+          <div class="stat"><span class="stat__num" data-count="reachable">—</span><span class="stat__label">reachable (&lt; 1s)</span></div>
+          <div class="stat" data-stat="pending" hidden><span class="stat__num" data-count="pending">—</span><span class="stat__label">awaiting next run</span></div>
         </div>
       </div>
     </section>
@@ -315,8 +317,8 @@
     </div>
   </footer>
 
-  <script src="../public/assets/categories.js?v=20261226b"></script>
-  <script src="../public/assets/home.js?v=20261226b"></script>
-  <script src="../public/assets/catalog.js?v=20261226b"></script>
+  <script src="../public/assets/categories.js?v=20261226c"></script>
+  <script src="../public/assets/home.js?v=20261226c"></script>
+  <script src="../public/assets/catalog.js?v=20261226c"></script>
 </body>
 </html>

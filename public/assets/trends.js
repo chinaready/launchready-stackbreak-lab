@@ -89,7 +89,7 @@
 
   function elNS(tag) { return document.createElementNS('http://www.w3.org/2000/svg', tag); }
 
-  function summary(timeline) {
+  function summary(timeline, registry, community) {
     var cutoff = new Date(Date.now() - NINETY_DAYS_MS).toISOString().slice(0, 10);
     var newlyBlocked = 0, recovered = 0;
     Object.keys(timeline.targets).forEach(function (id) {
@@ -102,9 +102,17 @@
     });
     var dl = document.getElementById('tr-summary');
     if (!dl) return;
-    [['Newly blocked · 90d', newlyBlocked, 'is-blocked'], ['Recovered · 90d', recovered, 'is-recovered'],
-     ['Targets watched', Object.keys(timeline.targets).length, ''],
-     ['Runs recorded', countDates(timeline), '']].forEach(function (pair) {
+    var historyCount = Object.keys(timeline.targets).length;
+    var catalogCount = ((registry && registry.services) || []).length + ((community && community.services) || []).length;
+    var pendingCount = Math.max(0, catalogCount - historyCount);
+    var items = [
+      ['Newly blocked · 90d', newlyBlocked, 'is-blocked'],
+      ['Recovered · 90d', recovered, 'is-recovered'],
+      ['Targets watched', catalogCount || historyCount, '']
+    ];
+    if (pendingCount > 0) items.push(['Awaiting 1st run', pendingCount, '']);
+    items.push(['Runs recorded', countDates(timeline), '']);
+    items.forEach(function (pair) {
       dl.appendChild(el('dt', pair[0]));
       dl.appendChild(el('dd', String(pair[1]), pair[2] || undefined));
     });
@@ -151,6 +159,14 @@
       band.appendChild(grid);
       root.appendChild(band);
     });
+
+    var catalogCount = (registry.services || []).length + ((community && community.services) || []).length;
+    var pendingCount = Math.max(0, catalogCount - Object.keys(timeline.targets).length);
+    if (pendingCount > 0) {
+      var note = el('p', pendingCount + ' newly added target' + (pendingCount === 1 ? ' awaits' : 's await') + ' their first scheduled Monday 06:00 Beijing run.', 'cr-small');
+      note.id = 'tr-pending-note';
+      root.appendChild(note);
+    }
   }
 
   function countDatesList(timeline) {
@@ -168,7 +184,7 @@
       fetchJson('/probe/targets-community.json')
     ]).then(function (r) {
       if (!r[0]) return;
-      summary(r[0]);
+      summary(r[0], r[1] || { services: [] }, r[2] || { services: [] });
       render(r[0], r[1] || { services: [] }, r[2] || { services: [] });
     });
   }

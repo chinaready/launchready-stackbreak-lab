@@ -36,10 +36,10 @@
   <link rel="apple-touch-icon" href="../public/assets/brand/apple-touch-icon.png" />
   <link rel="manifest" href="../public/assets/brand/site.webmanifest" />
   <meta name="theme-color" content="#0C1E3E" />
-  <link rel="stylesheet" href="../public/assets/chinaready.css?v=20261226b" />
-  <link rel="stylesheet" href="../public/assets/lab.css?v=20261226b" />
-  <link rel="stylesheet" href="../public/assets/home.css?v=20261226b" />
-  <link rel="stylesheet" href="../public/assets/theme.css?v=20261226b" />
+  <link rel="stylesheet" href="../public/assets/chinaready.css?v=20261226c" />
+  <link rel="stylesheet" href="../public/assets/lab.css?v=20261226c" />
+  <link rel="stylesheet" href="../public/assets/home.css?v=20261226c" />
+  <link rel="stylesheet" href="../public/assets/theme.css?v=20261226c" />
 </head>
 <body class="home">
   <header class="site-header">
@@ -95,8 +95,8 @@
         <p class="block__intro reveal" data-delay="2">
           A separate probe kit measures the whole Firebase stack — auth, Firestore, Storage,
           Functions, FCM, Remote Config — from the same Beijing node.
-          <strong><span data-count="fb-blocked">—</span> of <span data-count="fb-total">—</span></strong>
-          probes are currently blocked. Each card opens the matching section of the
+          <span id="fb-summary"><strong><span data-count="fb-blocked">—</span> of <span data-count="fb-total">—</span></strong>
+          probes are currently blocked.</span> Each card opens the matching section of the
           <a href="../public/results/firebase.html">Firebase results</a>.
         </p>
         <div class="dep-grid">
@@ -243,6 +243,6 @@
     </div>
   </footer>
 
-  <script src="../public/assets/home.js?v=20261226b"></script>
+  <script src="../public/assets/home.js?v=20261226c"></script>
 </body>
 </html>

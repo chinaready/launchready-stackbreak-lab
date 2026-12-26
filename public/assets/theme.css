@@ -671,6 +671,8 @@ body.home .block--cta {
 .board-tile--reachable .board-tile__dot { background: var(--cr-success); box-shadow: var(--cr-shadow-none); }
 .board-tile--degraded .board-tile__dot { background: var(--cr-warning); box-shadow: var(--cr-shadow-none); }
 .board-tile--blocked .board-tile__dot { background: var(--cr-error); box-shadow: var(--cr-shadow-none); }
+.board-tile--pending .board-tile__dot { background: var(--cr-text-secondary); box-shadow: var(--cr-shadow-none); }
+.board-tile--pending .board-tile__num { color: var(--cr-text-secondary); }
 
 /* Category health items: uniform 1px border, visible leading dot (no left accent strip) */
 .board-cats {
@@ -681,7 +683,8 @@ body.home .block--cta {
 .board-cats__item,
 .board-cats__item.is-green,
 .board-cats__item.is-amber,
-.board-cats__item.is-red {
+.board-cats__item.is-red,
+.board-cats__item.is-pending {
   box-sizing: border-box;
   min-width: 0;
   background: var(--cr-background);
@@ -703,6 +706,7 @@ body.home .block--cta {
 .board-cats__item.is-green .board-cats__dot { background: var(--cr-success); }
 .board-cats__item.is-amber .board-cats__dot { background: var(--cr-warning); }
 .board-cats__item.is-red .board-cats__dot { background: var(--cr-error); }
+.board-cats__item.is-pending .board-cats__dot { background: var(--cr-text-secondary); }
 
 .board-cats__name {
   font-weight: var(--cr-fw-semibold);
@@ -722,6 +726,11 @@ body.home .block--cta {
   color: var(--cr-error-text);
   font-weight: var(--cr-fw-semibold);
   overflow-wrap: anywhere;
+}
+
+.board-cats__blocked.is-muted {
+  color: var(--cr-text-secondary);
+  font-weight: var(--cr-fw-medium);
 }
 
 /* ============ Table wrappers (responsive container + zero double border) ============ */

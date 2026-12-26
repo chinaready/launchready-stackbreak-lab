@@ -31,10 +31,10 @@
   <link rel="apple-touch-icon" href="public/assets/brand/apple-touch-icon.png" />
   <link rel="manifest" href="public/assets/brand/site.webmanifest" />
   <meta name="theme-color" content="#0C1E3E" />
-  <link rel="stylesheet" href="public/assets/chinaready.css?v=20261226b" />
-  <link rel="stylesheet" href="public/assets/lab.css?v=20261226b" />
-  <link rel="stylesheet" href="public/assets/home.css?v=20261226b" />
-  <link rel="stylesheet" href="public/assets/theme.css?v=20261226b" />
+  <link rel="stylesheet" href="public/assets/chinaready.css?v=20261226c" />
+  <link rel="stylesheet" href="public/assets/lab.css?v=20261226c" />
+  <link rel="stylesheet" href="public/assets/home.css?v=20261226c" />
+  <link rel="stylesheet" href="public/assets/theme.css?v=20261226c" />
 </head>
 <body class="home">
   <header class="site-header">
@@ -86,7 +86,7 @@
           <div class="step reveal">
             <div class="step__n">01</div><div class="step__rule"></div>
             <h3>Test</h3>
-            <p>Single dependencies — fonts, auth, analytics, media, payments — each loaded the way a real product loads it, plus whole platforms like Firebase, Netlify, and Vercel.</p>
+            <p>50 dependencies across 10 categories — fonts, auth, analytics, embeds, payments, CDNs, support, AI, consent, and realtime — plus whole platforms like Firebase, Netlify, and Vercel.</p>
           </div>
           <div class="step reveal" data-delay="1">
             <div class="step__n">02</div><div class="step__rule"></div>
@@ -125,9 +125,14 @@
             <span class="board-tile__num" data-count="blocked">—</span>
             <span class="board-tile__label">Blocked</span>
           </a>
+          <a class="board-tile board-tile--pending" href="/stack/" data-stat="pending" hidden>
+            <span class="board-tile__dot" aria-hidden="true"></span>
+            <span class="board-tile__num" data-count="pending">—</span>
+            <span class="board-tile__label">Awaiting run</span>
+          </a>
           <div class="board-tile board-tile--total">
-            <span class="board-tile__num" data-count="total">—</span>
-            <span class="board-tile__label">dependencies probed</span>
+            <span class="board-tile__num" data-count="catalog-total">—</span>
+            <span class="board-tile__label">dependencies tracked</span>
           </div>
         </div>
 
@@ -231,8 +236,8 @@
     </div>
   </footer>
 
-  <script src="public/assets/categories.js?v=20261226b"></script>
-  <script src="public/assets/home.js?v=20261226b"></script>
-  <script src="public/assets/dashboard.js?v=20261226b"></script>
+  <script src="public/assets/categories.js?v=20261226c"></script>
+  <script src="public/assets/home.js?v=20261226c"></script>
+  <script src="public/assets/dashboard.js?v=20261226c"></script>
 </body>
 </html>
