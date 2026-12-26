@@ -11,7 +11,7 @@
   },
   "type": "module",
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
   "scripts": {
     "test": "playwright test",
@@ -23,6 +23,6 @@
     "serve": "node scripts/serve.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "^1.63.0"
+    "@playwright/test": "^1.66.1"
   }
 }
