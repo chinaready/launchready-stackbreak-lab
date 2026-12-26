@@ -38,25 +38,30 @@ function fixture() {
   };
 }
 
-async function mountWithFixture(page: import('@playwright/test').Page) {
+async function mountWithFixture(page: import('@playwright/test').Page, baseURL?: string) {
+  const allowedOrigin = baseURL ? new URL(baseURL).origin : null;
   await page.route('**/results/latest.json', (route) =>
     route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(fixture()) }));
-  // Block ALL external (non-localhost) requests to prove the page does not depend on the viewer's network.
+  // Block ALL external (non-local / non-baseURL) requests to prove the page does not depend on the viewer's network.
   await page.route('**/*', (route) => {
     const url = route.request().url();
-    if (url.startsWith('http://localhost') || url.startsWith('http://127.0.0.1')) return route.fallback();
+    if (
+      url.startsWith('http://localhost') ||
+      url.startsWith('http://127.0.0.1') ||
+      (allowedOrigin && url.startsWith(allowedOrigin))
+    ) return route.fallback();
     return route.abort();
   });
   await page.goto('/stack/beijing-view.html', { waitUntil: 'networkidle' });
 }
 
-test('renders one card per service, independent of the viewer network', async ({ page }) => {
-  await mountWithFixture(page);
+test('renders one card per service, independent of the viewer network', async ({ page, baseURL }) => {
+  await mountWithFixture(page, baseURL);
   await expect(page.locator('.bv-card')).toHaveCount(11);
 });
 
-test('heartbeat shows verdict counts and the Beijing snapshot time', async ({ page }) => {
-  await mountWithFixture(page);
+test('heartbeat shows verdict counts and the Beijing snapshot time', async ({ page, baseURL }) => {
+  await mountWithFixture(page, baseURL);
   const hb = page.locator('#bv-heartbeat');
   await expect(hb).toContainText('cn-beijing-h');
   await expect(hb.locator('.verdict.Blocked')).toContainText('Blocked');
@@ -64,15 +69,15 @@ test('heartbeat shows verdict counts and the Beijing snapshot time', async ({ pa
   await expect(hb).toContainText('5');
 });
 
-test('a blocked card shows its verdict chip and screenshot', async ({ page }) => {
-  await mountWithFixture(page);
+test('a blocked card shows its verdict chip and screenshot', async ({ page, baseURL }) => {
+  await mountWithFixture(page, baseURL);
   const card = page.locator('.bv-card', { hasText: 'Google reCAPTCHA' });
   await expect(card.locator('.verdict.Blocked')).toBeVisible();
   await expect(card.locator('.bv-card__shot img')).toHaveAttribute('src', /screenshots/);
 });
 
-test('compare button reveals a my-browser result and toggles off', async ({ page }) => {
-  await mountWithFixture(page);
+test('compare button reveals a my-browser result and toggles off', async ({ page, baseURL }) => {
+  await mountWithFixture(page, baseURL);
   const card = page.locator('.bv-card', { hasText: 'Google Fonts' });
   const btn = card.locator('.bv-card__compare');
   await expect(btn).toHaveText(/Compare with my browser/i);

@@ -31,13 +31,13 @@
     a.className = 'dep-card dep-card--community';
     a.setAttribute('data-sid', svc.id);
     a.href = '/public/results/';
+    var catLabel = (window.StackCategories && window.StackCategories.label(svc.category)) || svc.category;
+    if (catLabel) a.appendChild(el('span', catLabel, 'dep-card__eyebrow'));
     a.appendChild(el('span', svc.name, 'dep-card__name'));
     a.appendChild(el('span', svc.domain, 'dep-card__host'));
     var foot = el('span', null, 'dep-card__foot');
-    foot.appendChild(el('span', 'community', 'dep-card--badge'));
-    var catLabel = (window.StackCategories && window.StackCategories.label(svc.category)) || svc.category;
-    if (catLabel) foot.appendChild(el('span', catLabel, 'dep-card--badge'));
     foot.appendChild(verdictChip(verdict || 'Reachable', verdict ? null : 'awaiting run', !verdict));
+    foot.appendChild(el('span', 'community', 'dep-card--badge'));
     a.appendChild(foot);
     return a;
   }
@@ -62,6 +62,14 @@
     });
     picks.appendChild(grid);
     catPanel.appendChild(picks);
+
+    var jumpNav = $('#cat-jump');
+    if (jumpNav && !jumpNav.querySelector('a[href="#community-picks"]')) {
+      var chip = el('a', 'Community picks ', 'cat-jump__chip');
+      chip.href = '#community-picks';
+      chip.appendChild(el('span', String(communitySvcs.length), 'cat-jump__count'));
+      jumpNav.appendChild(chip);
+    }
   }
 
   function boot() {

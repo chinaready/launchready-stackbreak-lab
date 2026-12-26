@@ -95,7 +95,9 @@
       var table = el('table'); table.className = 'results';
       var thead = el('thead'); var htr = el('tr');
       ['Product', 'Probe', 'HTTP', 'Total (s)', 'Verdict'].forEach(function (h) {
-        htr.appendChild(el('th', h));
+        var th = el('th', h);
+        th.setAttribute('scope', 'col');
+        htr.appendChild(th);
       });
       thead.appendChild(htr); table.appendChild(thead);
 
@@ -110,7 +112,12 @@
         tbody.appendChild(tr);
       });
       table.appendChild(tbody);
-      section.appendChild(table);
+      var wrap = el('div', null, 'site-table-wrap');
+      wrap.setAttribute('tabindex', '0');
+      wrap.setAttribute('role', 'region');
+      wrap.setAttribute('aria-label', pair[1]);
+      wrap.appendChild(table);
+      section.appendChild(wrap);
       root.appendChild(section);
     });
   }

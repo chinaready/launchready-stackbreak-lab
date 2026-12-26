@@ -56,10 +56,10 @@
   <link rel="apple-touch-icon" href="../public/assets/brand/apple-touch-icon.png" />
   <link rel="manifest" href="../public/assets/brand/site.webmanifest" />
   <meta name="theme-color" content="#0C1E3E" />
-  <link rel="stylesheet" href="../public/assets/chinaready.css?v=20260624a" />
-  <link rel="stylesheet" href="../public/assets/lab.css?v=20261001a" />
-  <link rel="stylesheet" href="../public/assets/home.css?v=20261001a" />
-  <link rel="stylesheet" href="../public/assets/theme.css?v=20261226a" />
+  <link rel="stylesheet" href="../public/assets/chinaready.css?v=20261226b" />
+  <link rel="stylesheet" href="../public/assets/lab.css?v=20261226b" />
+  <link rel="stylesheet" href="../public/assets/home.css?v=20261226b" />
+  <link rel="stylesheet" href="../public/assets/theme.css?v=20261226b" />
 </head>
 <body class="home">
   <header class="site-header">
@@ -115,7 +115,20 @@
           Community-submitted targets are probed over the network and marked with a badge.
         </p>
 
-        <div class="cat-block reveal">
+        <nav class="cat-jump reveal" id="cat-jump" aria-label="Jump to category">
+          <a class="cat-jump__chip" href="#cat-fonts">Fonts &amp; icons <span class="cat-jump__count">5</span></a>
+          <a class="cat-jump__chip" href="#cat-auth">Auth &amp; identity <span class="cat-jump__count">5</span></a>
+          <a class="cat-jump__chip" href="#cat-analytics">Analytics &amp; tags <span class="cat-jump__count">4</span></a>
+          <a class="cat-jump__chip" href="#cat-embeds">Maps, media, embeds <span class="cat-jump__count">4</span></a>
+          <a class="cat-jump__chip" href="#cat-payments">Payments &amp; checkout <span class="cat-jump__count">3</span></a>
+          <a class="cat-jump__chip" href="#cat-cdn-assets">Public JS &amp; asset CDNs <span class="cat-jump__count">3</span></a>
+          <a class="cat-jump__chip" href="#cat-support-crm">Support, forms &amp; scheduling <span class="cat-jump__count">3</span></a>
+          <a class="cat-jump__chip" href="#cat-ai-apis">AI, LLM &amp; model gateways <span class="cat-jump__count">1</span></a>
+          <a class="cat-jump__chip" href="#cat-compliance-ab">Consent, privacy &amp; experimentation <span class="cat-jump__count">2</span></a>
+          <a class="cat-jump__chip" href="#cat-realtime-baas">Realtime, push &amp; client BaaS <span class="cat-jump__count">1</span></a>
+        </nav>
+
+        <div class="cat-block reveal" id="cat-fonts">
           <h3 class="cat-block__label">Fonts &amp; icons <small>5 dependencies</small></h3>
           <div class="dep-grid">
             <a class="dep-card" data-sid="google-fonts" href="./fonts-google.html"><span class="dep-card__name">Google Fonts</span><span class="dep-card__host">fonts.googleapis.com</span><span class="dep-card__foot"></span></a>
@@ -126,7 +139,7 @@
           </div>
         </div>
 
-        <div class="cat-block reveal">
+        <div class="cat-block reveal" id="cat-auth">
           <h3 class="cat-block__label">Auth &amp; identity <small>5 dependencies</small></h3>
           <div class="dep-grid">
             <a class="dep-card" data-sid="recaptcha" href="./recaptcha.html"><span class="dep-card__name">Google reCAPTCHA</span><span class="dep-card__host">www.google.com/recaptcha</span><span class="dep-card__foot"></span></a>
@@ -137,7 +150,7 @@
           </div>
         </div>
 
-        <div class="cat-block reveal">
+        <div class="cat-block reveal" id="cat-analytics">
           <h3 class="cat-block__label">Analytics &amp; tags <small>4 dependencies</small></h3>
           <div class="dep-grid">
             <a class="dep-card" data-sid="gtm" href="./gtm.html"><span class="dep-card__name">Google Tag Manager</span><span class="dep-card__host">www.googletagmanager.com</span><span class="dep-card__foot"></span></a>
@@ -147,7 +160,7 @@
           </div>
         </div>
 
-        <div class="cat-block reveal">
+        <div class="cat-block reveal" id="cat-embeds">
           <h3 class="cat-block__label">Maps, media, embeds <small>4 dependencies</small></h3>
           <div class="dep-grid">
             <a class="dep-card" data-sid="youtube" href="./youtube-embed.html"><span class="dep-card__name">YouTube embed</span><span class="dep-card__host">www.youtube.com</span><span class="dep-card__foot"></span></a>
@@ -157,7 +170,7 @@
           </div>
         </div>
 
-        <div class="cat-block reveal">
+        <div class="cat-block reveal" id="cat-payments">
           <h3 class="cat-block__label">Payments &amp; checkout <small>3 dependencies</small></h3>
           <div class="dep-grid">
             <a class="dep-card" data-sid="stripe-js" href="./stripe-js.html"><span class="dep-card__name">Stripe.js</span><span class="dep-card__host">js.stripe.com</span><span class="dep-card__foot"></span></a>
@@ -166,7 +179,7 @@
           </div>
         </div>
 
-        <div class="cat-block reveal">
+        <div class="cat-block reveal" id="cat-cdn-assets">
           <h3 class="cat-block__label">Public JS &amp; asset CDNs <small>3 dependencies</small></h3>
           <div class="dep-grid">
             <a class="dep-card" data-sid="jsdelivr" href="./jsdelivr.html"><span class="dep-card__name">jsDelivr CDN</span><span class="dep-card__host">cdn.jsdelivr.net</span><span class="dep-card__foot"></span></a>
@@ -175,7 +188,7 @@
           </div>
         </div>
 
-        <div class="cat-block reveal">
+        <div class="cat-block reveal" id="cat-support-crm">
           <h3 class="cat-block__label">Support, forms &amp; scheduling <small>3 dependencies</small></h3>
           <div class="dep-grid">
             <a class="dep-card" data-sid="intercom-messenger" href="./intercom-messenger.html"><span class="dep-card__name">Intercom Messenger</span><span class="dep-card__host">widget.intercom.io</span><span class="dep-card__foot"></span></a>
@@ -184,14 +197,14 @@
           </div>
         </div>
 
-        <div class="cat-block reveal">
+        <div class="cat-block reveal" id="cat-ai-apis">
           <h3 class="cat-block__label">AI, LLM &amp; model gateways <small>1 dependency</small></h3>
           <div class="dep-grid">
             <a class="dep-card" data-sid="huggingface-hub" href="./huggingface-hub.html"><span class="dep-card__name">Hugging Face Hub</span><span class="dep-card__host">huggingface.co</span><span class="dep-card__foot"></span></a>
           </div>
         </div>
 
-        <div class="cat-block reveal">
+        <div class="cat-block reveal" id="cat-compliance-ab">
           <h3 class="cat-block__label">Consent, privacy &amp; experimentation <small>2 dependencies</small></h3>
           <div class="dep-grid">
             <a class="dep-card" data-sid="onetrust" href="./onetrust.html"><span class="dep-card__name">OneTrust (CookieLaw)</span><span class="dep-card__host">cdn.cookielaw.org</span><span class="dep-card__foot"></span></a>
@@ -199,7 +212,7 @@
           </div>
         </div>
 
-        <div class="cat-block reveal">
+        <div class="cat-block reveal" id="cat-realtime-baas">
           <h3 class="cat-block__label">Realtime, push &amp; client BaaS <small>1 dependency</small></h3>
           <div class="dep-grid">
             <a class="dep-card" data-sid="pusher-js" href="./pusher-js.html"><span class="dep-card__name">Pusher Channels</span><span class="dep-card__host">js.pusher.com</span><span class="dep-card__foot"></span></a>
@@ -302,8 +315,8 @@
     </div>
   </footer>
 
-  <script src="../public/assets/categories.js?v=20261226a"></script>
-  <script src="../public/assets/home.js?v=20261226a"></script>
-  <script src="../public/assets/catalog.js?v=20261226a"></script>
+  <script src="../public/assets/categories.js?v=20261226b"></script>
+  <script src="../public/assets/home.js?v=20261226b"></script>
+  <script src="../public/assets/catalog.js?v=20261226b"></script>
 </body>
 </html>
