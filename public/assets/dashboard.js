@@ -26,37 +26,82 @@
     try { return new Date(iso).toISOString().slice(0, 10); } catch (e) { return iso; }
   }
 
-  function renderBoard(latest) {
+  function renderBoard(latest, curated, community) {
     var meta = document.getElementById('board-meta');
     var cats = document.getElementById('board-cats');
     if (!latest || !latest.services) return;
+
+    var latestById = {};
+    latest.services.forEach(function (s) { latestById[s.id] = s; });
+
+    var catalog = ((curated && curated.services) || []).concat((community && community.services) || []);
+    var seen = {};
+    var byCat = {};
+    function ensureCat(cat) {
+      return byCat[cat] = byCat[cat] || { catalogTotal: 0, probed: 0, blocked: 0, degraded: 0, reachable: 0, pending: 0 };
+    }
+
+    var totalPending = 0;
+    catalog.forEach(function (s) {
+      if (!s || !s.id || seen[s.id]) return;
+      seen[s.id] = true;
+      var c = ensureCat(s.category);
+      c.catalogTotal += 1;
+      var hit = latestById[s.id];
+      if (hit) {
+        c.probed += 1;
+        if (hit.verdict === 'Blocked') c.blocked += 1;
+        else if (hit.verdict === 'Degraded') c.degraded += 1;
+        else c.reachable += 1;
+      } else {
+        c.pending += 1;
+        totalPending += 1;
+      }
+    });
+
+    latest.services.forEach(function (s) {
+      if (seen[s.id]) return;
+      seen[s.id] = true;
+      var c = ensureCat(s.category);
+      c.catalogTotal += 1;
+      c.probed += 1;
+      if (s.verdict === 'Blocked') c.blocked += 1;
+      else if (s.verdict === 'Degraded') c.degraded += 1;
+      else c.reachable += 1;
+    });
 
     if (meta) {
       var env = latest.environment || {};
       meta.textContent = 'Snapshot ' + fmtDate(latest.generatedAt) + ' · ' +
         (env.cloudProvider || 'unknown') + ' ' + (env.cloudRegion || '') + ' · ' +
-        (env.runnerHost || '') + ' — refreshed every Monday 06:00 Beijing time';
+        (env.runnerHost || '') + ' · ' + latest.services.length + ' probed' +
+        (totalPending > 0 ? ', ' + totalPending + ' newly added (awaiting Monday 06:00 Beijing run)' : ' — refreshed every Monday 06:00 Beijing time');
     }
 
     if (!cats) return;
-    var byCat = {};
-    latest.services.forEach(function (s) {
-      var c = byCat[s.category] = byCat[s.category] || { total: 0, blocked: 0, degraded: 0, reachable: 0 };
-      c.total += 1;
-      if (s.verdict === 'Blocked') c.blocked += 1;
-      else if (s.verdict === 'Degraded') c.degraded += 1;
-      else c.reachable += 1;
-    });
     CATEGORY_ORDER.forEach(function (key) {
       var c = byCat[key];
       if (!c) return;
-      var state = (c.blocked === 0 && c.degraded === 0) ? 'is-green' : (c.blocked === c.total ? 'is-red' : 'is-amber');
+      var state, ratioText, detailText, detailClass = 'board-cats__blocked';
+      if (c.probed === 0 && c.pending > 0) {
+        state = 'is-pending';
+        ratioText = '0 / ' + c.catalogTotal + ' probed';
+        detailText = c.pending + ' awaiting Monday run';
+        detailClass += ' is-muted';
+      } else {
+        state = (c.blocked === 0 && c.degraded === 0) ? 'is-green' : (c.blocked === c.probed ? 'is-red' : 'is-amber');
+        ratioText = c.reachable + ' / ' + c.probed + ' reachable';
+        var parts = [c.blocked + ' blocked'];
+        if (c.degraded) parts.push(c.degraded + ' degraded');
+        if (c.pending) parts.push(c.pending + ' awaiting run');
+        detailText = parts.join(' · ');
+        if (c.blocked === 0) detailClass += ' is-muted';
+      }
       var li = el('li', null, 'board-cats__item ' + state);
       li.appendChild(el('span', null, 'board-cats__dot'));
       li.appendChild(el('span', CATEGORY_LABELS[key] || key, 'board-cats__name'));
-      li.appendChild(el('span', c.reachable + ' / ' + c.total + ' reachable', 'board-cats__ratio'));
-      var detail = c.blocked + ' blocked' + (c.degraded ? ' · ' + c.degraded + ' degraded' : '');
-      li.appendChild(el('span', detail, 'board-cats__blocked'));
+      li.appendChild(el('span', ratioText, 'board-cats__ratio'));
+      li.appendChild(el('span', detailText, detailClass));
       cats.appendChild(li);
     });
   }
@@ -93,7 +138,11 @@
   }
 
   function boot() {
-    fetchJson('/results/latest.json').then(renderBoard);
+    Promise.all([
+      fetchJson('/results/latest.json'),
+      fetchJson('/probe/targets.json'),
+      fetchJson('/probe/targets-community.json')
+    ]).then(function (r) { renderBoard(r[0], r[1], r[2]); });
     fetchJson('/results/history.json').then(renderReports);
   }
 

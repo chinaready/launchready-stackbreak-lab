@@ -29,11 +29,19 @@
   }
   function fmtSec(n) { n = Number(n) || 0; return (n.toFixed(2).replace(/\.?0+$/, '') || '0'); }
 
-  function renderHeartbeat(data) {
+  function renderHeartbeat(data, curated) {
     var env = data.environment || {};
     var services = data.services || [];
     var counts = { Blocked: 0, Degraded: 0, Reachable: 0 };
-    services.forEach(function (s) { counts[s.verdict] = (counts[s.verdict] || 0) + 1; });
+    var seen = {};
+    services.forEach(function (s) {
+      counts[s.verdict] = (counts[s.verdict] || 0) + 1;
+      seen[s.id] = true;
+    });
+
+    var pendingCurated = ((curated && curated.services) || []).filter(function (s) {
+      return s && s.demoPath && !seen[s.id];
+    }).length;
 
     var strip = document.getElementById('bv-heartbeat');
     if (!strip) return;
@@ -53,6 +61,12 @@
       item.appendChild(verdictChip(v));
       right.appendChild(item);
     });
+    if (pendingCurated > 0) {
+      var pend = el('span', null, 'bv-hb__count');
+      pend.appendChild(el('span', String(pendingCurated), 'bv-hb__num'));
+      pend.appendChild(el('span', 'awaiting run', 'verdict is-pending'));
+      right.appendChild(pend);
+    }
     strip.appendChild(right);
   }
 
@@ -169,8 +183,8 @@
     live._injected = loadLive(s, box);
   }
 
-  function render(data) {
-    renderHeartbeat(data);
+  function render(data, curated) {
+    renderHeartbeat(data, curated);
     var services = data.services || [];
     var browserById = {};
     (data.browser || []).forEach(function (b) { browserById[b.id] = b; });
@@ -202,9 +216,14 @@
   }
 
   function boot() {
-    fetch('/results/latest.json', { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(render)
+    Promise.all([
+      fetch('/results/latest.json', { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }),
+      fetch('/probe/targets.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; })
+    ])
+      .then(function (res) { render(res[0], res[1]); })
       .catch(function (e) { fail(e.message); });
   }
 

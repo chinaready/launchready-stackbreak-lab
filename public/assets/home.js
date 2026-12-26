@@ -50,7 +50,7 @@
   }
 
   // --- Live data -----------------------------------------------------------
-  function applyServices(data) {
+  function applyServices(data, curated, community) {
     var services = (data && data.services) || [];
     var counts = { Blocked: 0, Degraded: 0, Reachable: 0 };
     var byId = {};
@@ -59,18 +59,32 @@
       byId[s.id] = s;
     });
 
+    var catalogSet = {};
+    ((curated && curated.services) || []).forEach(function (s) { if (s && s.id) catalogSet[s.id] = true; });
+    ((community && community.services) || []).forEach(function (s) { if (s && s.id) catalogSet[s.id] = true; });
+    var catalogIds = Object.keys(catalogSet);
+
     var total = services.length;
+    var catalogTotal = catalogIds.length || total;
+    var probedInCatalog = catalogIds.length
+      ? catalogIds.filter(function (id) { return Boolean(byId[id]); }).length
+      : total;
+    var pending = Math.max(0, catalogTotal - probedInCatalog);
+
     var setNum = function (key, val, accent) {
-      var el = document.querySelector('[data-count="' + key + '"]');
-      if (!el) return;
-      if (accent) el.classList.add('is-accent');
-      animateCount(el, val);
+      $all('[data-count="' + key + '"]').forEach(function (el) {
+        if (accent) el.classList.add('is-accent');
+        animateCount(el, val);
+      });
     };
     if (total) {
+      setNum('catalog-total', catalogTotal);
       setNum('total', total);
       setNum('degraded', counts.Degraded);
       setNum('blocked', counts.Blocked, true);
       setNum('reachable', counts.Reachable);
+      $all('[data-stat="pending"]').forEach(function (el) { el.hidden = pending === 0; });
+      if (pending > 0) setNum('pending', pending);
     } else {
       $all('.stat__num').forEach(function (el) { el.textContent = '—'; });
     }
@@ -89,6 +103,17 @@
 
   function applyFirebase(data) {
     var probes = (data && data.probes) || [];
+    if (!probes.length) {
+      var summary = document.getElementById('fb-summary');
+      if (summary) summary.textContent = 'Snapshot awaiting next configured Firebase run.';
+      $all('.dep-card[data-fbpath]').forEach(function (card) {
+        var foot = $('.dep-card__foot', card);
+        if (!foot) return;
+        clear(foot);
+        foot.appendChild(verdictChip('Reachable', 'awaiting run', true));
+      });
+      return [];
+    }
     var byPath = {};
     probes.forEach(function (p) {
       var g = byPath[p.path] = byPath[p.path] || { total: 0, blocked: 0 };
@@ -268,20 +293,42 @@
     var rows = [];
     var jobs = [];
     var platformDocs = {};
+    var latestData = null;
+    var curatedData = null;
+    var communityData = null;
 
-    jobs.push(fetch('/results/latest.json', { cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { if (d) rows = rows.concat(applyServices(d)); })
-      .catch(function () {}));
+    var servicesJob = Promise.all([
+      fetch('/results/latest.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; }),
+      fetch('/probe/targets.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; }),
+      fetch('/probe/targets-community.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; })
+    ]).then(function (res) {
+      latestData = res[0];
+      curatedData = res[1];
+      communityData = res[2];
+      if (latestData) rows = rows.concat(applyServices(latestData, curatedData, communityData));
+    });
+    jobs.push(servicesJob);
 
     jobs.push(fetch('/results/firebase-latest.json', { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { platformDocs.firebase = d; if (d) rows = rows.concat(applyFirebase(d)); })
-      .catch(function () {}));
+      .then(function (d) {
+        if (d && (d.probes || []).length) platformDocs.firebase = d;
+        rows = rows.concat(applyFirebase(d));
+      })
+      .catch(function () { applyFirebase(null); }));
 
     jobs.push(fetch('/results/netlify-latest.json', { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { platformDocs.netlify = d; if (d) rows = rows.concat(applyNetlify(d)); })
+      .then(function (d) {
+        if (d && (d.probes || []).length) platformDocs.netlify = d;
+        if (d) rows = rows.concat(applyNetlify(d));
+      })
       .catch(function () {}));
 
     jobs.push(fetch('/results/netlify-resources-latest.json', { cache: 'no-store' })
@@ -291,7 +338,10 @@
 
     jobs.push(fetch('/results/vercel-latest.json', { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { platformDocs.vercel = d; if (d) rows = rows.concat(applyVercel(d)); })
+      .then(function (d) {
+        if (d && (d.probes || []).length) platformDocs.vercel = d;
+        if (d) rows = rows.concat(applyVercel(d));
+      })
       .catch(function () {}));
 
     jobs.push(fetch('/results/vercel-resources-latest.json', { cache: 'no-store' })
@@ -308,7 +358,8 @@
         probes += list.length;
         blocked += list.filter(function (p) { return p.verdict === 'Blocked'; }).length;
       });
-      setAggregate('platforms', Object.keys(platformDocs).length);
+      var platformCount = (curatedData && curatedData.platforms && curatedData.platforms.length) || 3;
+      setAggregate('platforms', platformCount);
       setAggregate('plat-probes', probes);
       setAggregate('plat-blocked', blocked);
     });
