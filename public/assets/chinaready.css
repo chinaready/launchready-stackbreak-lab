@@ -2,14 +2,13 @@
  * Chinaready Design System — chinaready.css
  * Single-file bundle of tokens, base reset, and state utilities.
  *
- * Version: 1.1.0
- * Built:   2026-05-25
+ * Version: 1.3.0
+ * Built:   2026-12-26
  * Copyright 2026 Chinaready. SPDX-License-Identifier: Apache-2.0
- * Source:  /colors_and_type.css — do not hand-edit this dist file.
+ * Source:  Chinaready Design System/colors_and_type.css — do not hand-edit.
  *
  * Usage:
- *   <link rel="stylesheet" href="dist/chinaready.css">
- *   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+ *   <link rel="stylesheet" href="chinaready.css">
  *
  * Dark theme (product UI only, opt in):
  *   <html data-theme="dark"> ...
@@ -28,26 +27,21 @@
    -------------------------------------------------------------------------- */
 
 /* Latin display + UI faces are self-hosted as variable woff2 (small, deterministic).
-   Chinese is loaded from Google Fonts CDN — Google's served CSS auto-subsets Noto Sans SC
-   into ~100 unicode-range chunks and only the chunks containing rendered glyphs are
-   fetched. This matches how downstream products consume the system in production and
-   keeps the design-system repo free of a multi-megabyte TTF.
 
-   Offline / air-gapped fallback: the `local()` lookups below catch system installs
-   first (Noto on Linux/Android, PingFang SC on Apple, Microsoft YaHei on Windows),
-   so the design system still renders correctly with the CDN unreachable. A bundled
-   ~200KB subset could be slotted in later as a `url()` after the local()s — see
-   README.md § Roadmap. */
-/* Vendored for Stack Break Lab (English-only, mainland-served): the Noto Sans SC
-   Google Fonts @import was removed because it would itself be a blocked request on
-   the mainland host. Font URLs are rewritten relative to public/assets/chinaready.css. */
+   Chinese: system stack only (PingFang SC / Noto Sans SC / Microsoft YaHei).
+   We intentionally do NOT @import Google Fonts — a CSS @import of fonts.googleapis.com
+   is render-blocking (~1–2s on mobile PageSpeed) and defeats self-hosting Inter/DM Sans.
+   Marketing and product UIs remain English-primary; CJK glyphs use the local() faces
+   below. A bundled ~200KB subset can be slotted in later as a `url()` after the
+   local()s — see README.md § Roadmap. */
 
 @font-face {
   font-family: 'Inter';
   src: url('fonts/Inter-Variable.woff2') format('woff2');
   font-weight: 100 900;
   font-style: normal;
-  font-display: swap;
+  /* optional: do not block LCP text paint on slow mobile networks */
+  font-display: optional;
 }
 @font-face {
   font-family: 'DM Sans';
@@ -56,11 +50,7 @@
   font-style: normal;
   font-display: swap;
 }
-/* Offline / system-font fallback for Noto Sans SC. Declared after the Google @import
-   so it does NOT override the CDN's per-chunk faces (it has no overlapping src that
-   would replace them — only local() lookups). When the CDN is reachable, Google's
-   chunked faces win for any unicode-range they cover; when offline, the browser
-   falls through to these local() names. */
+/* System-font fallback for Noto Sans SC / CJK. Prefer installed faces; no CDN. */
 @font-face {
   font-family: 'Noto Sans SC';
   src: local('Noto Sans SC'),
@@ -74,12 +64,16 @@
 }
 
 :root {
+  color-scheme: light;
+  accent-color: var(--cr-brand-blue);
+
   /* ========================================================================
      COLORS — Brand
      ======================================================================== */
   --cr-primary:           #0C1E3E;   /* Deep navy — nav, dark sections, footers, headlines */
   --cr-brand-blue:        #005BAC;   /* Action color — buttons, links, CTA */
   --cr-brand-blue-hover:  #004A8F;   /* Brand blue darkened ~15% */
+  --cr-brand-blue-active: #003B73;   /* Brand blue pressed state (#FFF = 10.95:1 AAA) */
 
   /* COLORS — Neutrals */
   --cr-text-primary:      #0D1B2A;   /* Headlines, body emphasis */
@@ -94,6 +88,8 @@
   --cr-on-dark-secondary: #B7C2D6;
   --cr-on-dark-tertiary:  #7F95B8;   /* Muted eyebrows, footer legal, sub-headline tint */
   --cr-on-dark-border:    rgba(255,255,255,0.16);
+  --cr-on-dark-hover:     rgba(255,255,255,0.08);
+  --cr-on-dark-pressed:   rgba(255,255,255,0.14);
 
   /* COLORS — Product-UI surface layers
      The bg/surface tokens above carry the marketing system. Product UI needs
@@ -104,10 +100,12 @@
   --cr-bg-raised:    #FFFFFF;                  /* dropdowns / drawers / modals (lift with --cr-shadow-raised) */
   --cr-bg-sunken:    #EEF1F6;                  /* input fields, well surfaces sitting below the page */
   --cr-bg-hover:     rgba(12, 30, 62, 0.04);   /* hovered row / list item — token, not magic alpha */
+  --cr-bg-pressed:   rgba(12, 30, 62, 0.08);   /* pressed row / control state layer */
   --cr-bg-active:    rgba(0, 91, 172, 0.08);   /* selected row / active nav item */
   --cr-text-tertiary:#5E6B7B;                  /* AA on white (5.43), surface (5.02), sunken (4.80) */
   --cr-border-subtle:#EEF1F6;                  /* hairline between table rows */
-  --cr-border-strong:#C2CCDB;                  /* focused input outline, selected row edge */
+  --cr-border-strong:#C2CCDB;                  /* emphasized card edge, selected row edge */
+  --cr-border-control:#6E7E96;                 /* WCAG 1.4.11 >=3:1 interactive control boundary */
   --cr-shadow-raised:0 8px 24px rgba(12, 30, 62, 0.10); /* floating panels */
 
   /* COLORS — Semantic */
@@ -123,6 +121,7 @@
   --cr-success-text:      #066B43;   /* on --cr-success-bg → 5.81:1 */
   --cr-warning-text:      #A85300;   /* on --cr-warning-bg → 4.83:1 (was #B85C00 / 4.13 — darkened May-2026 to clear AA for normal text) */
   --cr-error-text:        #B91C1C;   /* on --cr-error-bg   → 5.58:1 */
+  --cr-info-text:         #004A8F;   /* on --cr-info-bg    → 7.50:1 AAA */
 
   /* Tinted backgrounds for semantic states (subtle, not loud) */
   --cr-success-bg:        #E6F4EE;
@@ -145,14 +144,14 @@
      documented desktop scale (Display 96 / H1 64 / H2 44 / H3 28); the MIN keeps
      the design readable on a 360px phone. To force the fixed desktop scale, use
      the --cr-fs-*-fixed aliases below. */
-  --cr-fs-display:      clamp(40px, 7.5vw, 96px);   /* hero — "We are Chinaready." */
-  --cr-fs-h1:           clamp(36px, 5.5vw, 64px);
-  --cr-fs-h2:           clamp(28px, 3.8vw, 44px);
-  --cr-fs-h3:           clamp(22px, 2.4vw, 28px);
-  --cr-fs-body-lg:      clamp(17px, 1.4vw, 20px);
-  --cr-fs-body:         16px;
-  --cr-fs-small:        14px;
-  --cr-fs-caption:      12px;
+  --cr-fs-display:      clamp(2.5rem, 1.1rem + 6.2vw, 6rem);     /* hero — 40→96px, scales with OS text */
+  --cr-fs-h1:           clamp(2.25rem, 1.25rem + 4.2vw, 4rem);   /* 36→64px */
+  --cr-fs-h2:           clamp(1.75rem, 1.15rem + 2.6vw, 2.75rem);/* 28→44px */
+  --cr-fs-h3:           clamp(1.375rem, 1.15rem + 1vw, 1.75rem); /* 22→28px */
+  --cr-fs-body-lg:      clamp(1.0625rem, 0.95rem + 0.5vw, 1.25rem); /* 17→20px */
+  --cr-fs-body:         1rem;                                     /* 16px */
+  --cr-fs-small:        0.875rem;                                 /* 14px */
+  --cr-fs-caption:      0.75rem;                                  /* 12px */
 
   /* Fixed-scale aliases — opt in when the layout must not reflow */
   --cr-fs-display-fixed: 96px;
@@ -174,6 +173,7 @@
   --cr-fw-medium:       500;
   --cr-fw-semibold:     600;
   --cr-fw-bold:         700;
+  --cr-fw-extrabold:    800;
 
   --cr-tracking-display: -0.035em;  /* tight, magazine-display feel */
   --cr-tracking-h1:      -0.025em;
@@ -202,6 +202,8 @@
   --cr-section-py:       96px;     /* desktop section vertical padding (80–120 range) */
   --cr-module-px:        56px;     /* desktop module inner padding */
   --cr-card-p:           28px;
+  --cr-target-min:       44px;     /* WCAG 2.5.8 / mobile touch target floor */
+  --cr-scroll-margin:    92px;     /* fixed header (76px) + breathing room */
 
   /* ========================================================================
      LAYOUT — Breakpoints, z-index, grid
@@ -252,6 +254,7 @@
      ======================================================================== */
   --cr-border-thin:  1px solid var(--cr-border);
   --cr-border-focus: 2px solid var(--cr-brand-blue);
+  --cr-border-focus-on-dark: 2px solid var(--cr-on-dark-primary);
 
   /* ========================================================================
      MOTION
@@ -279,6 +282,9 @@
    marketing dark blocks should look identical in either theme.
    ========================================================================== */
 [data-theme="dark"] {
+  color-scheme: dark;
+  accent-color: var(--cr-brand-blue);
+
   --cr-background:       #0A1628;   /* near-black navy */
   --cr-surface:          #122340;   /* one step up from background */
   --cr-text-primary:     #FFFFFF;
@@ -288,6 +294,7 @@
   --cr-dark-surface:     #0A1628;
   --cr-brand-blue:       #4D9CE8;   /* lifted ~25% for AA contrast on dark bg */
   --cr-brand-blue-hover: #6FB0EE;
+  --cr-brand-blue-active:#8CC2F3;
 
   /* Product-UI surface layers — dark counterparts. The raised step lifts above
      surface so drawers/modals read as floating; sunken sits below base for
@@ -295,21 +302,32 @@
   --cr-bg-raised:        #1A2E4D;
   --cr-bg-sunken:        #061121;
   --cr-bg-hover:         rgba(255, 255, 255, 0.04);
+  --cr-bg-pressed:       rgba(255, 255, 255, 0.08);
   --cr-bg-active:        rgba(77, 156, 232, 0.16);
   --cr-text-tertiary:    #8AA0C0;   /* AA on dark bg (6.79), surface (5.87), raised (5.10) */
   --cr-border-subtle:    rgba(255, 255, 255, 0.06);
   --cr-border-strong:    rgba(255, 255, 255, 0.28);
+  --cr-border-control:   #7B91B0;   /* WCAG 1.4.11 >=4.2:1 on dark bg/surface/raised */
   --cr-shadow-raised:    0 8px 24px rgba(0, 0, 0, 0.50);
 
-  /* Tinted semantic backgrounds need much less alpha on dark */
-  --cr-success-bg:        rgba(10, 135, 84, 0.18);
-  --cr-warning-bg:        rgba(217, 119, 6, 0.18);
-  --cr-error-bg:          rgba(220, 38, 38, 0.18);
-  --cr-info-bg:           rgba(77, 156, 232, 0.18);
+  /* Opaque dark semantic pairs — readable AA text on dark surfaces */
+  --cr-success-bg:        #0D2E26;
+  --cr-success-text:      #6EE7B7;
+  --cr-warning-bg:        #2E220F;
+  --cr-warning-text:      #FCD34D;
+  --cr-error-bg:          #32161E;
+  --cr-error-text:        #FCA5A5;
+  --cr-info-bg:           #102847;
+  --cr-info-text:         #93C5FD;
 
   /* Shadows: pure black with higher alpha, since navy-tinted shadows disappear */
   --cr-shadow-card:    0 4px 16px rgba(0, 0, 0, 0.40);
   --cr-shadow-overlay: 0 16px 48px rgba(0, 0, 0, 0.56);
+}
+
+/* Switch focus ring token automatically inside permanent dark marketing bands */
+:is(.section--dark, .site-hero:not(.site-hero--light), .site-cta, .site-footer, [data-surface="dark"]) {
+  --cr-border-focus: var(--cr-border-focus-on-dark);
 }
 
 /* ==========================================================================
@@ -323,6 +341,7 @@ body {
   font-size: var(--cr-fs-body);
   line-height: var(--cr-lh-body);
   font-weight: var(--cr-fw-regular);
+  font-size-adjust: from-font;
   color: var(--cr-text-primary);
   background: var(--cr-background);
   -webkit-font-smoothing: antialiased;
@@ -330,11 +349,16 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+::selection {
+  background: var(--cr-brand-blue);
+  color: var(--cr-on-dark-primary);
+}
+
 .cr-display, h1.cr-display {
   font-family: var(--cr-font-display);
   font-size: var(--cr-fs-display);
   line-height: var(--cr-lh-display);
-  font-weight: 800;                       /* extra-bold, Inizio-style */
+  font-weight: var(--cr-fw-extrabold);    /* extra-bold, Inizio-style */
   letter-spacing: var(--cr-tracking-display);
   color: var(--cr-text-primary);
   margin: 0;
@@ -348,7 +372,7 @@ h1, .cr-h1 {
   font-family: var(--cr-font-display);
   font-size: var(--cr-fs-h1);
   line-height: var(--cr-lh-h1);
-  font-weight: 800;
+  font-weight: var(--cr-fw-extrabold);
   letter-spacing: var(--cr-tracking-h1);
   color: var(--cr-text-primary);
   margin: 0 0 var(--cr-space-5);
@@ -497,6 +521,35 @@ textarea:disabled {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+  /* Keep indeterminate loading feedback gently alive without rapid spinning */
+  .cr-is-loading::after {
+    animation-duration: 2.4s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
+
+/* Forced Colors / High Contrast Mode support */
+@media (forced-colors: active) {
+  .cr-is-loading::after {
+    forced-color-adjust: none;
+    color: CanvasText;
+    border-top-color: transparent;
+  }
+  .cr-focus-ring:focus-visible,
+  a:focus-visible {
+    outline: 2px solid Highlight;
+  }
+}
+
+/* Inactive / inert regions */
+[inert], [inert] * {
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Tabular figures for metrics, pricing, and numeric table columns */
+.cr-tabular {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Screen-reader only — visually hidden, still announced */

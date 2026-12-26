@@ -10,7 +10,18 @@
   var CATS = window.StackCategories || { ORDER: Object.keys(FALLBACK_LABELS), LABELS: FALLBACK_LABELS };
   var CATEGORY_LABELS = CATS.LABELS;
   var CATEGORY_ORDER = CATS.ORDER || Object.keys(CATEGORY_LABELS);
-  var VERDICT_FILL = { Blocked: '#B42318', Degraded: '#B54708', Reachable: '#067647' };
+  function dsToken(name, fallback) {
+    var val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    return val || fallback;
+  }
+  function verdictFill(verdict) {
+    var map = {
+      Blocked: dsToken('--cr-error', '#DC2626'),
+      Degraded: dsToken('--cr-warning', '#D97706'),
+      Reachable: dsToken('--cr-success', '#0A8754')
+    };
+    return map[verdict] || dsToken('--cr-text-secondary', '#5A6A80');
+  }
   var NINETY_DAYS_MS = 90 * 24 * 60 * 60 * 1000;
 
   function el(tag, text, className) {
@@ -44,7 +55,7 @@
       r.setAttribute('x', i * 9 + 0.5); r.setAttribute('y', 1);
       r.setAttribute('width', 8); r.setAttribute('height', H - 2);
       r.setAttribute('rx', 2);
-      r.setAttribute('fill', VERDICT_FILL[p.v] || '#5A6A80');
+      r.setAttribute('fill', verdictFill(p.v));
       r.setAttribute('class', 'tr-seg v-' + p.v);
       s.appendChild(r);
     });
@@ -69,7 +80,7 @@
     var pl = elNS('polyline');
     pl.setAttribute('points', path.trim().replace(/M|L/g, ' ').trim());
     pl.setAttribute('fill', 'none');
-    pl.setAttribute('stroke', '#005BAC');
+    pl.setAttribute('stroke', dsToken('--cr-brand-blue', '#005BAC'));
     pl.setAttribute('stroke-width', '1.5');
     pl.setAttribute('vector-effect', 'non-scaling-stroke');
     s.appendChild(pl);

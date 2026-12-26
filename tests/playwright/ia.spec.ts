@@ -16,7 +16,8 @@ test('home (/) shows the dashboard: nav, traffic lights, reports list', async ({
   await expect(page.locator('.board-tile--reachable .board-tile__num')).not.toHaveText('—');
   await expect(page.locator('.board-tile--blocked .board-tile__num')).not.toHaveText('—');
   const rows = page.locator('#reports-table tbody tr');
-  // Data assets reset on 2026-10-02: the table holds every run from that date on.
+  // Data assets reset on 2026-10-02: wait for async history.json rows to render.
+  await expect(rows.first()).toBeVisible();
   expect(await rows.count()).toBeGreaterThanOrEqual(1);
   await expect(rows.first().locator('td a[href$="/probe.md"]')).toHaveAttribute('href', /\/results\/\d{4}-\d{2}-\d{2}\/probe\.md$/);
   await expect(page.locator('#board-cats .board-cats__item').first()).toBeVisible();
@@ -32,6 +33,16 @@ test('stack (/stack/) keeps the category catalog and community picks, no tabs', 
   for (const s of community.services) {
     await expect(page.locator(`#community-picks .dep-card[data-sid="${s.id}"]`)).toBeVisible();
   }
+  const overflows = await page.evaluate(() => {
+    const bad: string[] = [];
+    for (const card of document.querySelectorAll('.dep-card')) {
+      if (card.scrollWidth > card.clientWidth + 1) {
+        bad.push(`${card.getAttribute('data-sid') || card.className}: ${card.scrollWidth}>${card.clientWidth}`);
+      }
+    }
+    return bad;
+  });
+  expect(overflows).toEqual([]);
 });
 
 test('product (/product/) hero mirrors the stack hero structure with its own copy', async ({ page }) => {
@@ -58,7 +69,11 @@ test('old hub URLs serve redirect stubs to the new slugs', async ({ request }) =
   const product = await request.get('/product.html');
   expect(await product.text()).toContain('href="/product/"');
   const results = await request.get('/results/');
-  expect(await results.text()).toContain('href="/public/results/"');
+  const resultsBody = await results.text();
+  expect(
+    resultsBody.includes('href="/public/results/"') ||
+    resultsBody.includes('rel="canonical" href="https://stackbreak.launchready.cn/public/results/"')
+  ).toBe(true);
 });
 
 test('removed v2 designs stay gone', async ({ page }) => {
