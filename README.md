@@ -23,15 +23,23 @@ Most teams treat "China access" as one big switch. It is not. A site that loads 
 in a dozen small, independent ways from Shanghai: a blank login button, a hero with no typeface, a
 checkout that silently stalls.
 
-This lab isolates each failure. Every page under [`demos/`](demos/) loads **exactly one** third-party
+This lab isolates each failure. Every page under [`stack/`](stack/) loads **exactly one** third-party
 integration the way a normal product would, then reports whether that dependency actually arrived.
 
-| Category | Demos | Services |
-|---|---|---|
-| Fonts and icons | 3 | Google Fonts, Material Symbols, Adobe Fonts (Typekit) |
-| Auth and identity | 3 | Google reCAPTCHA, Auth0, Google Sign-In |
-| Analytics and tags | 2 | Google Tag Manager, Google Analytics 4 |
-| Maps, media, embeds | 3 | YouTube, Google Maps, Vimeo |
+| Category | Curated demos | Community probes | Examples |
+|---|---:|---:|---|
+| Fonts & icons | 5 | 1 | Google Fonts, Material Symbols, Typekit, fonts.gstatic.com, Font Awesome, rsms Inter |
+| Auth & identity | 5 | 2 | reCAPTCHA, Auth0, Google Sign-In, Apple Sign-In, Okta, Turnstile, hCaptcha |
+| Analytics & tags | 4 | 3 | GTM, GA4, Sentry, PostHog, Segment, Mixpanel, Microsoft Clarity |
+| Maps, media, embeds | 4 | 2 | YouTube, Google Maps, Vimeo, Mapbox GL JS, Wistia, OpenStreetMap |
+| Payments & checkout | 3 | 1 | Stripe.js, PayPal JS SDK, Paddle.js v2, Lemon Squeezy |
+| Public JS & asset CDNs | 3 | 1 | jsDelivr, unpkg, cdnjs, esm.sh |
+| Support, forms & scheduling | 3 | 2 | Intercom, HubSpot Forms, Calendly, Zendesk, Crisp |
+| AI, LLM & model gateways | 1 | 4 | Hugging Face Hub, OpenAI, Anthropic, Gemini, OpenRouter |
+| Consent, privacy & experimentation | 2 | 1 | OneTrust, Cookiebot, Optimizely |
+| Realtime, push & client BaaS | 1 | 2 | Pusher Channels, Ably, OneSignal |
+
+Total: **31 curated demos + 19 community network probes = 50 targets**.
 
 The [Beijing view](stack/beijing-view.html) replays the latest mainland snapshot — same evidence for
 every visitor, regardless of location or VPN.
@@ -61,7 +69,7 @@ and time; treat each run as a single-node snapshot, not a legal or compliance co
 The [`evidence` workflow](.github/workflows/evidence.yml) runs **weekly** (Mondays 06:00 Asia/Shanghai)
 on a mainland self-hosted runner and refreshes:
 
-- `results/latest.json` — 11 single-dependency probes + Playwright screenshots
+- `results/latest.json` — 31 curated demos + 19 community probes (50 targets) + Playwright screenshots
 - `results/netlify-latest.json` — when Netlify site variables are configured
 - `results/vercel-latest.json` — when Vercel site variables are configured
 - `results/firebase-latest.json` — when Firebase is configured on the host (see [`deploy/env.example`](deploy/env.example))
@@ -91,8 +99,9 @@ for a local build.
 ## Repository layout
 
 ```text
-demos/         one HTML page per dependency + hub + Beijing view
-probe/         targets.json + china-dependency-probe.sh
+stack/         one HTML page per curated dependency + hub + Beijing view
+demos/         legacy redirect stubs to /stack/
+probe/         targets.json + targets-community.json + china-dependency-probe.sh
 firebase-demo/ Firebase stack probe kit
 netlify-demo/  Netlify stack probe kit
 vercel-demo/   Vercel stack probe kit

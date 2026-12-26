@@ -26,7 +26,7 @@
       "isPartOf": {
         "@type": "WebSite",
         "name": "Stack Break Lab",
-        "url": "https://stackbreak.launchready.cn/demos/"
+        "url": "https://stackbreak.launchready.cn/"
       }
     }
   </script>
@@ -39,7 +39,7 @@
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://stackbreak.launchready.cn/demos/"
+          "item": "https://stackbreak.launchready.cn/"
         },
         {
           "@type": "ListItem",
@@ -58,7 +58,7 @@
   <meta name="theme-color" content="#0C1E3E" />
   <link rel="stylesheet" href="../assets/chinaready.css?v=20260624a" />
   <link rel="stylesheet" href="../assets/lab.css?v=20260930e" />
-  <link rel="stylesheet" href="../assets/theme.css?v=20261001o" />
+  <link rel="stylesheet" href="../assets/theme.css?v=20261226a" />
 </head>
 <body>
   <header class="site-header">
@@ -225,15 +225,19 @@
     </div>
   </footer>
 
+  <script src="../assets/categories.js?v=20261226a"></script>
   <script>
     (function () {
-      var CATEGORY_LABELS = {
-        fonts: 'Fonts and icons',
-        auth: 'Auth and identity',
-        analytics: 'Analytics and tags',
+      var FALLBACK_LABELS = {
+        fonts: 'Fonts & icons',
+        auth: 'Auth & identity',
+        analytics: 'Analytics & tags',
         embeds: 'Maps, media, embeds',
-        payments: 'Payments and checkout'
+        payments: 'Payments & checkout'
       };
+      var CATS = window.StackCategories || { ORDER: Object.keys(FALLBACK_LABELS), LABELS: FALLBACK_LABELS };
+      var CATEGORY_LABELS = CATS.LABELS;
+      var CATEGORY_ORDER = CATS.ORDER || Object.keys(CATEGORY_LABELS);
 
       function el(tag, text, className) {
         var n = document.createElement(tag);
@@ -311,15 +315,17 @@
         var byCat = {};
         services.forEach(function (s) { (byCat[s.category] = byCat[s.category] || []).push(s); });
 
-        Object.keys(CATEGORY_LABELS).forEach(function (cat) {
+        CATEGORY_ORDER.forEach(function (cat) {
           var list = byCat[cat];
           if (!list || !list.length) return;
-          root.appendChild(el('h2', CATEGORY_LABELS[cat]));
+          root.appendChild(el('h2', CATEGORY_LABELS[cat] || cat));
           var table = el('table'); table.className = 'results';
           var thead = el('thead');
           var htr = el('tr');
           ['Service', 'Verdict', 'HTTP', 'Total (s)', 'DNS', 'Demo'].forEach(function (h) {
-            htr.appendChild(el('th', h));
+            var th = el('th', h);
+            th.setAttribute('scope', 'col');
+            htr.appendChild(th);
           });
           thead.appendChild(htr); table.appendChild(thead);
           var tbody = el('tbody');
@@ -334,7 +340,7 @@
             tr.appendChild(latencyCell(s.totalSec, maxSec, s.verdict));
             tr.appendChild(el('td', s.dnsResolved ? 'yes' : 'no'));
             var demoTd = el('td');
-            if (s.demoPath) {
+            if (s.demoPath && s.demoPath !== 'null') {
               var a = el('a', 'open'); a.href = s.demoPath; demoTd.appendChild(a);
             }
             tr.appendChild(demoTd);
@@ -354,7 +360,11 @@
         }
         var table = el('table'); table.className = 'results';
         var thead = el('thead'); var htr = el('tr');
-        ['Demo', 'Verdict', 'Failed requests', 'Screenshot'].forEach(function (h) { htr.appendChild(el('th', h)); });
+        ['Demo', 'Verdict', 'Failed requests', 'Screenshot'].forEach(function (h) {
+          var th = el('th', h);
+          th.setAttribute('scope', 'col');
+          htr.appendChild(th);
+        });
         thead.appendChild(htr); table.appendChild(thead);
         var tbody = el('tbody');
         browser.forEach(function (b) {

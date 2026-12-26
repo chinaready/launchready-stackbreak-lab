@@ -4,8 +4,11 @@
 // traffic-light strip from /results/latest.json and the run-reports table from
 // /results/history.json. Degrades silently if either fetch fails.
 (function () {
-  var CATEGORY_LABELS = { fonts: 'Fonts & icons', auth: 'Auth & identity',
-    analytics: 'Analytics & tags', embeds: 'Maps, media, embeds', payments: 'Payments' };
+  var FALLBACK_LABELS = { fonts: 'Fonts & icons', auth: 'Auth & identity',
+    analytics: 'Analytics & tags', embeds: 'Maps, media, embeds', payments: 'Payments & checkout' };
+  var CATS = window.StackCategories || { ORDER: Object.keys(FALLBACK_LABELS), LABELS: FALLBACK_LABELS };
+  var CATEGORY_LABELS = CATS.LABELS;
+  var CATEGORY_ORDER = CATS.ORDER || Object.keys(CATEGORY_LABELS);
   var NINETY_DAYS_MS = 90 * 24 * 60 * 60 * 1000;
 
   function el(tag, text, className) {
@@ -38,20 +41,22 @@
     if (!cats) return;
     var byCat = {};
     latest.services.forEach(function (s) {
-      var c = byCat[s.category] = byCat[s.category] || { total: 0, blocked: 0, reachable: 0 };
+      var c = byCat[s.category] = byCat[s.category] || { total: 0, blocked: 0, degraded: 0, reachable: 0 };
       c.total += 1;
       if (s.verdict === 'Blocked') c.blocked += 1;
+      else if (s.verdict === 'Degraded') c.degraded += 1;
       else c.reachable += 1;
     });
-    Object.keys(CATEGORY_LABELS).forEach(function (key) {
+    CATEGORY_ORDER.forEach(function (key) {
       var c = byCat[key];
       if (!c) return;
-      var state = c.blocked === 0 ? 'is-green' : (c.blocked === c.total ? 'is-red' : 'is-amber');
+      var state = (c.blocked === 0 && c.degraded === 0) ? 'is-green' : (c.blocked === c.total ? 'is-red' : 'is-amber');
       var li = el('li', null, 'board-cats__item ' + state);
       li.appendChild(el('span', null, 'board-cats__dot'));
-      li.appendChild(el('span', CATEGORY_LABELS[key], 'board-cats__name'));
-      li.appendChild(el('span', (c.total - c.blocked) + ' / ' + c.total + ' reachable', 'board-cats__ratio'));
-      li.appendChild(el('span', c.blocked + ' blocked', 'board-cats__blocked'));
+      li.appendChild(el('span', CATEGORY_LABELS[key] || key, 'board-cats__name'));
+      li.appendChild(el('span', c.reachable + ' / ' + c.total + ' reachable', 'board-cats__ratio'));
+      var detail = c.blocked + ' blocked' + (c.degraded ? ' · ' + c.degraded + ' degraded' : '');
+      li.appendChild(el('span', detail, 'board-cats__blocked'));
       cats.appendChild(li);
     });
   }
@@ -59,7 +64,8 @@
   function renderReports(history) {
     var tbody = document.querySelector('#reports-table tbody');
     if (!tbody || !history || !history.runs) return;
-    var cutoff = Date.now() - NINETY_DAYS_MS;
+    var latestMs = history.runs.length ? Date.parse(history.runs[0].date + 'T00:00:00Z') : NaN;
+    var cutoff = (isNaN(latestMs) ? Date.now() : latestMs) - NINETY_DAYS_MS;
     history.runs.forEach(function (r) {
       var t = Date.parse(r.date + 'T00:00:00Z');
       if (!isNaN(t) && t < cutoff) return;

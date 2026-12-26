@@ -20,7 +20,7 @@ validator, which is the CI source of truth.
 |---|---|---|---|
 | `id` | required | required | Stable kebab-case slug (e.g. `google-fonts`). Key in results. |
 | `name` | required | required | Human-readable service name. |
-| `category` | required | required | One of `fonts`, `auth`, `analytics`, `embeds`, `payments`. New categories are a deliberate schema+validator change — discuss in an issue first. |
+| `category` | required | required | One of `fonts`, `auth`, `analytics`, `embeds`, `payments`, `cdn-assets`, `support-crm`, `ai-apis`, `compliance-ab`, `realtime-baas`. New categories are a deliberate schema+validator+`public/assets/categories.js` change — discuss in an issue first. |
 | `categories` | optional | required | Non-empty array; `category` must be one of its members. Powers the "by category" browsing dimension. |
 | `vendor` | required | required | Key into `meta.vendors` in `targets.json`. Powers the "by service" browsing dimension. |
 | `tier` | required (`curated`) | required (`community`) | Which participation tier the target belongs to. |
@@ -30,6 +30,11 @@ validator, which is the CI source of truth.
 | `symptom` | yes | optional | What a mainland user sees when the dependency fails. Surfaced on the Beijing View page. |
 | `submittedBy` | — | required | GitHub handle of the submitter (attribution). |
 | `addedAt` | — | required | `YYYY-MM-DD` date the target was accepted. |
+
+## `meta.categories` (targets.json only)
+
+Map of category slug → `{ "label": "..." }`. Mirrors `public/assets/categories.js`,
+`probe/targets.schema.json`, and `scripts/validate-targets.mjs` (enforced by unit tests).
 
 ## `meta.vendors` (targets.json only)
 

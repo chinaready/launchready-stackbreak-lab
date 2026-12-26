@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="public/assets/chinaready.css?v=20260624a" />
   <link rel="stylesheet" href="public/assets/lab.css?v=20261001a" />
   <link rel="stylesheet" href="public/assets/home.css?v=20261001a" />
-  <link rel="stylesheet" href="public/assets/theme.css?v=20261001o" />
+  <link rel="stylesheet" href="public/assets/theme.css?v=20261226a" />
 </head>
 <body class="home">
   <header class="site-header">
@@ -117,7 +117,7 @@
           </a>
           <a class="board-tile board-tile--degraded" href="public/results/index.html">
             <span class="board-tile__dot" aria-hidden="true"></span>
-            <span class="board-tile__num">0</span>
+            <span class="board-tile__num" data-count="degraded">—</span>
             <span class="board-tile__label">Degraded</span>
           </a>
           <a class="board-tile board-tile--blocked" href="public/results/index.html">
@@ -147,7 +147,7 @@
         <div class="reports-wrap reveal">
           <table class="reports" id="reports-table">
             <thead>
-              <tr><th>Run date</th><th>Targets</th><th>Blocked</th><th>Degraded</th><th>Reachable</th><th>Open</th></tr>
+              <tr><th scope="col">Run date</th><th scope="col">Targets</th><th scope="col">Blocked</th><th scope="col">Degraded</th><th scope="col">Reachable</th><th scope="col">Open</th></tr>
             </thead>
             <tbody></tbody>
           </table>
@@ -231,7 +231,8 @@
     </div>
   </footer>
 
-  <script src="public/assets/home.js?v=20261001c"></script>
-  <script src="public/assets/dashboard.js?v=20261001c"></script>
+  <script src="public/assets/categories.js?v=20261226a"></script>
+  <script src="public/assets/home.js?v=20261226a"></script>
+  <script src="public/assets/dashboard.js?v=20261226a"></script>
 </body>
 </html>

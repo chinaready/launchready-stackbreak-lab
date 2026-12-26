@@ -5,8 +5,11 @@
 // SVG only; degrades to a visible fallback when the JSON is unreachable.
 
 (function () {
-  var CATEGORY_LABELS = { fonts: 'Fonts & icons', auth: 'Auth & identity',
-    analytics: 'Analytics & tags', embeds: 'Maps, media, embeds', payments: 'Payments' };
+  var FALLBACK_LABELS = { fonts: 'Fonts & icons', auth: 'Auth & identity',
+    analytics: 'Analytics & tags', embeds: 'Maps, media, embeds', payments: 'Payments & checkout' };
+  var CATS = window.StackCategories || { ORDER: Object.keys(FALLBACK_LABELS), LABELS: FALLBACK_LABELS };
+  var CATEGORY_LABELS = CATS.LABELS;
+  var CATEGORY_ORDER = CATS.ORDER || Object.keys(CATEGORY_LABELS);
   var VERDICT_FILL = { Blocked: '#B42318', Degraded: '#B54708', Reachable: '#067647' };
   var NINETY_DAYS_MS = 90 * 24 * 60 * 60 * 1000;
 
@@ -116,11 +119,11 @@
     });
 
     var n = 0;
-    Object.keys(CATEGORY_LABELS).forEach(function (cat, idx) {
+    CATEGORY_ORDER.forEach(function (cat, idx) {
       var list = byCategory[cat];
       if (!list || !list.length) return;
       var band = el('section', null, 'tr-cat' + (idx % 2 ? ' tr-cat--alt' : ''));
-      band.appendChild(el('h2', CATEGORY_LABELS[cat], 'tr-cat__label'));
+      band.appendChild(el('h2', CATEGORY_LABELS[cat] || cat, 'tr-cat__label'));
       var grid = el('div', null, 'tr-rows');
       list.forEach(function (entry) {
         var row = el('div', null, 'tr-row');

@@ -22,6 +22,7 @@ env:
   CLOUD_REGION: ${{ vars.CLOUD_REGION }}
   RUNNER_HOST: launchready.cn
   EXPECT_BLOCKED: '1'
+  WRITE_EVIDENCE: '1'
   DEPLOY_PATH: /opt/launchready-stackbreak-lab
   GIT_REMOTE: git@github.com:chinaready/launchready-stackbreak-lab.git
 

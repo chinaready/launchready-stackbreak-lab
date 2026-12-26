@@ -11,7 +11,10 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-export const CATEGORIES = ['fonts', 'auth', 'analytics', 'embeds', 'payments'];
+export const CATEGORIES = [
+  'fonts', 'auth', 'analytics', 'embeds', 'payments',
+  'cdn-assets', 'support-crm', 'ai-apis', 'compliance-ab', 'realtime-baas',
+];
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const HTTPS = /^https:\/\//;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -54,6 +57,20 @@ export function validateRegistries(curated, community) {
   if (vendors.size === 0) errors.push('targets.json: meta.vendors must define at least one vendor');
   for (const [key, v] of vendors) {
     if (typeof v?.name !== 'string' || v.name.trim() === '') errors.push(`targets.json: meta.vendors.${key}.name is required`);
+  }
+
+  if (curated?.meta?.categories !== undefined) {
+    const catMeta = curated.meta.categories;
+    if (!catMeta || typeof catMeta !== 'object' || Array.isArray(catMeta)) {
+      errors.push('targets.json: meta.categories must be an object');
+    } else {
+      const catEntries = Object.entries(catMeta);
+      if (catEntries.length === 0) errors.push('targets.json: meta.categories must define at least one category');
+      for (const [key, c] of catEntries) {
+        if (!CATEGORIES.includes(key)) errors.push(`targets.json: meta.categories.${key} not in [${CATEGORIES.join(', ')}]`);
+        if (typeof c?.label !== 'string' || c.label.trim() === '') errors.push(`targets.json: meta.categories.${key}.label is required`);
+      }
+    }
   }
 
   const seenIds = new Set();
