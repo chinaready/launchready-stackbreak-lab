@@ -7,6 +7,7 @@
 (function () {
   var TIMEOUT_MS = 8000;
   var settled = false;
+  var pending = null;
 
   function $(sel) { return document.querySelector(sel); }
 
@@ -19,8 +20,15 @@
     set: function (state, note) {
       if (settled && state !== 'failed') return;
       var el = $('#status');
-      if (!el) return;
+      if (!el) {
+        if (state === 'loaded' || state === 'failed') {
+          settled = true;
+          pending = { state: state, note: note };
+        }
+        return;
+      }
       settled = state === 'loaded' || state === 'failed';
+      pending = null;
       el.setAttribute('data-state', state);
       var labels = {
         checking: 'Checking reachability...',
@@ -38,7 +46,11 @@
     fill('domain', b.getAttribute('data-domain') || '');
     fill('symptom', b.getAttribute('data-symptom') || '');
 
-    Status.set('checking');
+    if (pending) {
+      Status.set(pending.state, pending.note);
+    } else if (!settled) {
+      Status.set('checking');
+    }
 
     setTimeout(function () {
       if (!settled) {

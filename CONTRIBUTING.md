@@ -39,7 +39,7 @@ starts with an issue.
 
 The original flow: approved issue → PR with a demo page + `probe/targets.json` entry (+ a
 bespoke Playwright test only if needed) + hub link. Every curated target keeps its own
-single-dependency page under [`demos/`](demos/). See the guides below.
+single-dependency page under [`stack/`](stack/). See the guides below.
 
 ## One dependency per pull request
 
@@ -50,12 +50,13 @@ fixes, or drive-by refactors in the same change.
 
 Once your issue is approved, open a PR with these four pieces.
 
-### 1. Demo page — `demos/<slug>.html`
+### 1. Demo page — `stack/<slug>.html`
 
 - Load **exactly one** third-party integration, the normal way a product would (a `<script>`,
-  `<link>`, or `<iframe>`).
-- Start from any existing page in [`demos/`](demos/) as a template. Reuse `../public/assets/lab.css`
-  and the standard header/footer so the page matches the rest of the lab.
+  `<link>`, `fetch`, or `<iframe>`).
+- Start from any existing page in [`stack/`](stack/) as a template. Reuse `../public/assets/chinaready.css`,
+  `../public/assets/lab.css`, `../public/assets/theme.css`, and the standard header/footer so the page matches the rest of the lab.
+- Load `../public/assets/demo.js` before the dependency tag so `LabStatus.set(...)` is always defined.
 - Set the two data attributes the tests rely on:
   - `data-service` — human-readable name, e.g. `Stripe.js`
   - `data-domain` — the host the dependency loads from, e.g. `js.stripe.com`
@@ -77,13 +78,13 @@ Add one object to the `services` array (see [`probe/targets.schema.md`](probe/ta
   "tier": "curated",
   "domain": "js.stripe.com",
   "url": "https://js.stripe.com/v3/",
-  "demoPath": "/demos/stripe-js.html",
+  "demoPath": "/stack/stripe-js.html",
   "symptom": "Checkout button stays disabled while the payment SDK never loads."
 }
 ```
 
-`category` must be one of: `fonts`, `auth`, `analytics`, `embeds`, `payments`. Need a new category?
-Discuss in your issue first.
+`category` must be one of: `fonts`, `auth`, `analytics`, `embeds`, `payments`, `cdn-assets`,
+`support-crm`, `ai-apis`, `compliance-ab`, `realtime-baas`. Need a new category? Discuss in your issue first.
 
 ### 3. Playwright test — `tests/playwright/stack-break.spec.ts`
 
@@ -91,9 +92,9 @@ The suite is data-driven from `targets.json`, so most dependencies need **no new
 the target above is enough. Add a bespoke `test(...)` only if your dependency needs a special
 assertion (for example, checking a specific element stays blank).
 
-### 4. Hub link — `demos/index.html`
+### 4. Hub link — `stack/index.html`
 
-Add a card/link under the matching category so people can find your demo.
+Add a card/link under the matching category so people can find your demo, and update the category count badge.
 
 ## What maintainers will check
 

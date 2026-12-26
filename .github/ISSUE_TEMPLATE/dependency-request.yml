@@ -40,6 +40,11 @@ body:
         - analytics
         - embeds
         - payments
+        - cdn-assets
+        - support-crm
+        - ai-apis
+        - compliance-ab
+        - realtime-baas
         - other (explain below)
     validations:
       required: true

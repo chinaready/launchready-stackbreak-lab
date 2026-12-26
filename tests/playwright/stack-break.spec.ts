@@ -2,6 +2,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { tmpdir } from 'node:os';
 import { mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync } from 'node:fs';
 
 // Data-driven from probe/targets.json so adding a dependency needs no new test code.
@@ -28,10 +29,13 @@ interface BrowserFinding {
 const KNOWN_BLOCKED = new Set([
   'google-fonts', 'material-symbols', 'recaptcha', 'google-signin', 'gtm', 'ga4', 'youtube', 'google-maps',
 ]);
-const SLOW_MS = 5000;
+const SLOW_MS = 3000;
+const WRITE_EVIDENCE = process.env.WRITE_EVIDENCE === '1' || process.env.EXPECT_BLOCKED === '1';
 
 const DATE = new Date().toISOString().slice(0, 10);
-const OUT_DIR = join(ROOT, 'results', DATE);
+const OUT_DIR = WRITE_EVIDENCE
+  ? join(ROOT, 'results', DATE)
+  : join(tmpdir(), 'stackbreak-playwright', DATE);
 const SHOTS_DIR = join(OUT_DIR, 'screenshots');
 // Per-service finding files. Each test writes its own file BEFORE any assertion can
 // fail it, and the afterAll merge reads them back from disk. This keeps the snapshot
@@ -141,6 +145,9 @@ test.afterAll(async () => {
 
   mkdirSync(OUT_DIR, { recursive: true });
   writeFileSync(join(OUT_DIR, 'browser.json'), JSON.stringify({ generatedAt: new Date().toISOString(), browser: ordered }, null, 2));
+
+  // Only mutate committed results/latest.json during explicit evidence runs.
+  if (!WRITE_EVIDENCE) return;
 
   // Merge browser[] into results/latest.json, preserving probe-owned fields.
   const latestPath = join(ROOT, 'results', 'latest.json');

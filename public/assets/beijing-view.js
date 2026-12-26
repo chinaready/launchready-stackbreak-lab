@@ -4,11 +4,14 @@
 // visitor, anywhere, sees what a browser in Beijing sees. Cards are built purely from
 // recorded data; nothing here depends on the visitor reaching the third-party hosts.
 (function () {
-  var CATEGORY_LABELS = {
-    fonts: 'Fonts and icons', auth: 'Auth and identity',
-    analytics: 'Analytics and tags', embeds: 'Maps, media, embeds'
+  var FALLBACK_LABELS = {
+    fonts: 'Fonts & icons', auth: 'Auth & identity',
+    analytics: 'Analytics & tags', embeds: 'Maps, media, embeds',
+    payments: 'Payments & checkout'
   };
-  var CATEGORY_ORDER = ['fonts', 'auth', 'analytics', 'embeds'];
+  var CATS = window.StackCategories || { ORDER: Object.keys(FALLBACK_LABELS), LABELS: FALLBACK_LABELS };
+  var CATEGORY_LABELS = CATS.LABELS;
+  var CATEGORY_ORDER = CATS.ORDER || Object.keys(CATEGORY_LABELS);
   var VERDICT_ORDER = ['Blocked', 'Degraded', 'Reachable'];
 
   function el(tag, text, cls) {
@@ -108,25 +111,37 @@
     box.appendChild(el('span', 'loading\u2026', 'bv-live-pending'));
 
     var injected = null;
-    var isFrame = s.category === 'embeds';
-    var isStyle = s.category === 'fonts' || /\.css(\?|$)/.test(s.url || '');
+    var url = s.url || '';
+    var isStyle = /\.css(\?|$)/i.test(url) || (s.category === 'fonts' && !/\.(woff2?|ttf|otf)(\?|$)/i.test(url));
+    var isFetch = /\.(woff2?|json)(\?|$)/i.test(url) || s.category === 'ai-apis';
+    var isImage = /\.(png|jpg|jpeg|webp|svg)(\?|$)/i.test(url);
+    var isFrame = s.category === 'embeds' && !/\.js(\?|$)/i.test(url);
     if (isFrame) {
       var ifr = document.createElement('iframe');
-      ifr.src = s.url; ifr.title = 'live ' + s.name;
+      ifr.src = url; ifr.title = 'live ' + s.name;
       ifr.style.cssText = 'width:100%;height:120px;border:0;background:#000';
       ifr.onload = function () { settle(true); };
       ifr.onerror = function () { settle(false); };
       clear(box); box.appendChild(ifr);
     } else if (isStyle) {
       var link = document.createElement('link');
-      link.rel = 'stylesheet'; link.href = s.url;
+      link.rel = 'stylesheet'; link.href = url;
       link.onload = function () { settle(true); };
       link.onerror = function () { settle(false); };
       document.head.appendChild(link);
       injected = link;
+    } else if (isFetch) {
+      fetch(url, { mode: 'no-cors', cache: 'no-store' })
+        .then(function () { settle(true); })
+        .catch(function () { settle(false); });
+    } else if (isImage) {
+      var img = new Image();
+      img.onload = function () { settle(true); };
+      img.onerror = function () { settle(false); };
+      img.src = url;
     } else {
       var sc = document.createElement('script');
-      sc.src = s.url; sc.async = true;
+      sc.src = url; sc.async = true;
       sc.onload = function () { settle(true); };
       sc.onerror = function () { settle(false); };
       document.head.appendChild(sc);

@@ -68,6 +68,7 @@
     };
     if (total) {
       setNum('total', total);
+      setNum('degraded', counts.Degraded);
       setNum('blocked', counts.Blocked, true);
       setNum('reachable', counts.Reachable);
     } else {

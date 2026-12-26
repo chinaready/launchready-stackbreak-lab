@@ -1,0 +1,153 @@
+<!-- Copyright (c) 2026 Chinaready. SPDX-License-Identifier: Apache-2.0 -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Font Awesome CDN — Stack Break Lab</title>
+  <meta name="description" content="Single-dependency demo: load Font Awesome v6 stylesheet from use.fontawesome.com on a mainland China node." />
+  <link rel="canonical" href="https://stackbreak.launchready.cn/stack/fontawesome-cdn.html" />
+  <meta name="robots" content="index, follow, max-snippet:160, max-image-preview:large" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://stackbreak.launchready.cn/stack/fontawesome-cdn.html" />
+  <meta property="og:site_name" content="Stack Break Lab" />
+  <meta property="og:title" content="Font Awesome CDN — Stack Break Lab" />
+  <meta property="og:description" content="Single-dependency demo: load Font Awesome v6 stylesheet from use.fontawesome.com on a mainland China node." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Font Awesome CDN — Stack Break Lab" />
+  <meta name="twitter:description" content="Single-dependency demo: load Font Awesome v6 stylesheet from use.fontawesome.com on a mainland China node." />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Font Awesome CDN — Stack Break Lab",
+      "description": "Single-dependency demo: load Font Awesome v6 stylesheet from use.fontawesome.com on a mainland China node.",
+      "url": "https://stackbreak.launchready.cn/stack/fontawesome-cdn.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Stack Break Lab",
+        "url": "https://stackbreak.launchready.cn/stack/"
+      }
+    }
+  </script>
+  <link rel="icon" href="../public/assets/brand/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="../public/assets/brand/mark.svg" />
+  <link rel="icon" type="image/png" sizes="16x16" href="../public/assets/brand/favicon-16x16.png" />
+  <link rel="apple-touch-icon" href="../public/assets/brand/apple-touch-icon.png" />
+  <link rel="manifest" href="../public/assets/brand/site.webmanifest" />
+  <meta name="theme-color" content="#0C1E3E" />
+  <link rel="stylesheet" href="../public/assets/chinaready.css?v=20260624a" />
+  <link rel="stylesheet" href="../public/assets/lab.css?v=20261001a" />
+  <link rel="stylesheet" href="../public/assets/theme.css?v=20261226a" />
+  <!-- The single dependency under test: Font Awesome CDN (use.fontawesome.com). -->
+  <script src="../public/assets/demo.js"></script>
+  <link id="dep" rel="stylesheet" href="https://use.fontawesome.com/releases/v6.7.2/css/all.css"
+        onload="LabStatus.set('loaded')" onerror="LabStatus.set('failed')" />
+</head>
+<body data-service="Font Awesome CDN" data-domain="use.fontawesome.com"
+      data-symptom="UI icons collapse into missing-glyph boxes across navigation bars and buttons.">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/stack/">
+        <img class="brand__logo" src="../public/assets/brand/logo-horizontal.svg" alt="Chinaready" width="140" height="28" />
+        <span class="brand__sep" aria-hidden="true"></span>
+        <span class="brand__lab">Stack Break Lab</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="/" class="main-nav__link">Home</a>
+        <a href="/stack/" class="main-nav__link" aria-current="page">Stack</a>
+        <a href="/product/" class="main-nav__link">Product</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="eyebrow">Fonts &amp; icons</p>
+    <h1>Font Awesome CDN<span class="period">.</span></h1>
+    <p class="lede">Loads the Font Awesome CSS stylesheet from <code>use.fontawesome.com</code> — used for UI icons across web apps.</p>
+
+    <p id="status" class="status" data-state="checking">Checking reachability...</p>
+
+    <div class="demo-stage">
+      <p><i class="fa-solid fa-check" aria-hidden="true"></i> <i class="fa-solid fa-globe" aria-hidden="true"></i> <i class="fa-solid fa-bolt" aria-hidden="true"></i> &nbsp;<small>If the stylesheet and webfonts fail to load, these icons collapse to empty boxes.</small></p>
+    </div>
+
+    <dl class="meta">
+      <dt>Dependency</dt><dd data-fill="service"></dd>
+      <dt>Loads from</dt><dd data-fill="domain"></dd>
+      <dt>Expected in China</dt><dd data-fill="symptom"></dd>
+    </dl>
+
+    <p class="demo-cta">
+      <a class="demo-btn demo-btn--ghost" href="./beijing-view.html">See all dependencies from Beijing &rarr;</a>
+    </p>
+  </main>
+
+  <section class="verdict-legend" aria-label="Verdict color code">
+    <div class="verdict-legend__wrap">
+      <span class="verdict-legend__title">Verdict color code</span>
+      <span class="verdict-legend__item"><i class="verdict-legend__dot is-reachable"></i>Reachable &lt; 1s</span>
+      <span class="verdict-legend__item"><i class="verdict-legend__dot is-degraded"></i>Degraded 1&ndash;3s</span>
+      <span class="verdict-legend__item"><i class="verdict-legend__dot is-blocked"></i>Blocked &gt; 3s or connection failed</span>
+      <span class="verdict-legend__note">Measured as total request time from the Beijing node; any HTTP status counts as connected.</span>
+    </div>
+  </section>
+  <footer class="site-footer" role="contentinfo">
+    <div class="cr-footer-inner">
+      <div class="cr-footer-grid">
+        <section class="cr-footer-brand">
+          <a href="https://chinaready.co/" class="cr-footer-logo-link" aria-label="Chinaready home">
+            <img src="../public/assets/brand/logo-horizontal-white.svg" alt="Chinaready" class="cr-footer-logo" width="150" height="28" />
+          </a>
+          <p class="cr-footer-description">
+            <strong>Stack Break Lab</strong> — measures which foreign web-stack dependencies break from mainland China.
+            Operated by <a href="https://chinaready.co/">Chinaready</a>.
+          </p>
+          <p class="cr-footer-meta">
+            Domain <span class="mono">stackbreak.launchready.cn</span><br>
+            Evidence from Alibaba Cloud mainland China
+          </p>
+        </section>
+        <nav class="cr-footer-column" aria-label="Learn">
+          <h2 class="cr-footer-heading">Learn</h2>
+          <ul class="cr-footer-list">
+            <li><a href="https://landscape.chinaready.co/" class="cr-footer-link" target="_blank" rel="noopener noreferrer">Landscape</a></li>
+            <li><a href="https://chinaready.co/insights/" class="cr-footer-link" target="_blank" rel="noopener noreferrer">Insights</a></li>
+            <li><a href="https://chinaready.co/blog/" class="cr-footer-link" target="_blank" rel="noopener noreferrer">Blog</a></li>
+          </ul>
+        </nav>
+        <nav class="cr-footer-column" aria-label="Chinaready">
+          <h2 class="cr-footer-heading">Chinaready</h2>
+          <ul class="cr-footer-list">
+            <li><a href="https://chinaready.co/contact/" class="cr-footer-link" target="_blank" rel="noopener noreferrer">Contact</a></li>
+            <li><a href="https://chinaready.co/intake" class="cr-footer-link" target="_blank" rel="noopener noreferrer">Start Assessment</a></li>
+            <li><a href="https://chinaready.co/book-call" class="cr-footer-link" target="_blank" rel="noopener noreferrer">Book a Call</a></li>
+            <li><a href="https://chinaready.co/services/" class="cr-footer-link" target="_blank" rel="noopener noreferrer">All Services</a></li>
+          </ul>
+        </nav>
+        <nav class="cr-footer-column" aria-label="Related utilities">
+          <h2 class="cr-footer-heading">Utilities</h2>
+          <ul class="cr-footer-list">
+            <li><a href="https://gfonts.launchready.cn/" class="cr-footer-link" target="_blank" rel="noopener noreferrer">Google Fonts</a></li>
+            <li><a href="https://fd-cdn.launchready.cn/" class="cr-footer-link" target="_blank" rel="noopener noreferrer">Frontend CDN</a></li>
+            <li><a href="https://wp-cdn.launchready.cn/" class="cr-footer-link" target="_blank" rel="noopener noreferrer">WordPress CDN</a></li>
+            <li><a href="https://docker-hub.chinaready.co/?lang=en" class="cr-footer-link" target="_blank" rel="noopener noreferrer">Docker Hub Mirror</a></li>
+            <li><a href="https://chinaready.co/diagnose/" class="cr-footer-link" target="_blank" rel="noopener noreferrer">Network Diagnostics</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="cr-footer-filing" aria-label="Filing information">
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">
+          <img src="https://store.launchready.cn/static/upload/images/common/2025/10/26/1761464256574312.png" alt="" width="14" height="14" loading="lazy" decoding="async">
+          <span>京ICP备2026030642号-1</span>
+        </a>
+        <span>|</span>
+        <a href="https://beian.mps.gov.cn/#/query/webSearch?code=11011502040161" target="_blank" rel="noopener noreferrer">
+          <img src="https://store.launchready.cn/static/upload/images/common/2025/10/26/1761464256998298.png" alt="" width="14" height="14" loading="lazy" decoding="async">
+          <span>京公网安备11011502040161号</span>
+        </a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

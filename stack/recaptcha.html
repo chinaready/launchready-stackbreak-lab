@@ -38,7 +38,7 @@
   <meta name="theme-color" content="#0C1E3E" />
   <link rel="stylesheet" href="../public/assets/chinaready.css?v=20260624a" />
   <link rel="stylesheet" href="../public/assets/lab.css?v=20260930e" />
-  <link rel="stylesheet" href="../public/assets/theme.css?v=20261001o" />
+  <link rel="stylesheet" href="../public/assets/theme.css?v=20261226a" />
   <!-- The single dependency under test: Google reCAPTCHA v2.
        Uses Google's public v2 test site key (renders, never needs a real backend). -->
   <script id="dep" src="https://www.google.com/recaptcha/api.js" async defer
@@ -55,7 +55,7 @@
       </a>
       <nav class="main-nav" aria-label="Primary">
         <a href="/" class="main-nav__link">Home</a>
-        <a href="/stack/" class="main-nav__link aria-current="page"">Stack</a>
+        <a href="/stack/" class="main-nav__link" aria-current="page">Stack</a>
         <a href="/product/" class="main-nav__link">Product</a>
       </nav>
     </div>
@@ -70,7 +70,7 @@
 
     <div class="demo-stage">
       <form onsubmit="return false">
-        <p><input class="demo-input" type="email" placeholder="you@example.com" /></p>
+        <p><label for="demo-email">Email</label><br /><input id="demo-email" class="demo-input" type="email" autocomplete="email" placeholder="you@example.com" /></p>
         <!-- reCAPTCHA v2 site key (public by design; provided test key). -->
         <div class="g-recaptcha" data-sitekey="6LdmgjEtAAAAAFoNFViZ_oHm7IQxb1iDyTRdZESR"></div>
         <p><button class="demo-btn" type="submit">Create account</button></p>

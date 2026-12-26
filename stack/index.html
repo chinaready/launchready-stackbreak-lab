@@ -59,7 +59,7 @@
   <link rel="stylesheet" href="../public/assets/chinaready.css?v=20260624a" />
   <link rel="stylesheet" href="../public/assets/lab.css?v=20261001a" />
   <link rel="stylesheet" href="../public/assets/home.css?v=20261001a" />
-  <link rel="stylesheet" href="../public/assets/theme.css?v=20261001o" />
+  <link rel="stylesheet" href="../public/assets/theme.css?v=20261226a" />
 </head>
 <body class="home">
   <header class="site-header">
@@ -116,37 +116,93 @@
         </p>
 
         <div class="cat-block reveal">
-          <h3 class="cat-block__label">Fonts &amp; icons <small>3 dependencies</small></h3>
+          <h3 class="cat-block__label">Fonts &amp; icons <small>5 dependencies</small></h3>
           <div class="dep-grid">
             <a class="dep-card" data-sid="google-fonts" href="./fonts-google.html"><span class="dep-card__name">Google Fonts</span><span class="dep-card__host">fonts.googleapis.com</span><span class="dep-card__foot"></span></a>
             <a class="dep-card" data-sid="material-symbols" href="./icons-material.html"><span class="dep-card__name">Material Symbols</span><span class="dep-card__host">fonts.googleapis.com</span><span class="dep-card__foot"></span></a>
             <a class="dep-card" data-sid="adobe-typekit" href="./fonts-typekit.html"><span class="dep-card__name">Adobe Fonts (Typekit)</span><span class="dep-card__host">use.typekit.net</span><span class="dep-card__foot"></span></a>
+            <a class="dep-card" data-sid="fonts-gstatic" href="./fonts-gstatic.html"><span class="dep-card__name">Google Fonts Static (.woff2)</span><span class="dep-card__host">fonts.gstatic.com</span><span class="dep-card__foot"></span></a>
+            <a class="dep-card" data-sid="fontawesome-cdn" href="./fontawesome-cdn.html"><span class="dep-card__name">Font Awesome CDN</span><span class="dep-card__host">use.fontawesome.com</span><span class="dep-card__foot"></span></a>
           </div>
         </div>
 
         <div class="cat-block reveal">
-          <h3 class="cat-block__label">Auth &amp; identity <small>3 dependencies</small></h3>
+          <h3 class="cat-block__label">Auth &amp; identity <small>5 dependencies</small></h3>
           <div class="dep-grid">
             <a class="dep-card" data-sid="recaptcha" href="./recaptcha.html"><span class="dep-card__name">Google reCAPTCHA</span><span class="dep-card__host">www.google.com/recaptcha</span><span class="dep-card__foot"></span></a>
             <a class="dep-card" data-sid="auth0" href="./auth0-lock.html"><span class="dep-card__name">Auth0</span><span class="dep-card__host">cdn.auth0.com</span><span class="dep-card__foot"></span></a>
             <a class="dep-card" data-sid="google-signin" href="./google-signin.html"><span class="dep-card__name">Google Sign-In</span><span class="dep-card__host">accounts.google.com</span><span class="dep-card__foot"></span></a>
+            <a class="dep-card" data-sid="apple-signin" href="./apple-signin.html"><span class="dep-card__name">Sign in with Apple</span><span class="dep-card__host">appleid.cdn-apple.com</span><span class="dep-card__foot"></span></a>
+            <a class="dep-card" data-sid="okta-signin" href="./okta-signin.html"><span class="dep-card__name">Okta Sign-In Widget</span><span class="dep-card__host">global.oktacdn.com</span><span class="dep-card__foot"></span></a>
           </div>
         </div>
 
         <div class="cat-block reveal">
-          <h3 class="cat-block__label">Analytics &amp; tags <small>2 dependencies</small></h3>
+          <h3 class="cat-block__label">Analytics &amp; tags <small>4 dependencies</small></h3>
           <div class="dep-grid">
             <a class="dep-card" data-sid="gtm" href="./gtm.html"><span class="dep-card__name">Google Tag Manager</span><span class="dep-card__host">www.googletagmanager.com</span><span class="dep-card__foot"></span></a>
             <a class="dep-card" data-sid="ga4" href="./ga4.html"><span class="dep-card__name">Google Analytics 4</span><span class="dep-card__host">www.googletagmanager.com</span><span class="dep-card__foot"></span></a>
+            <a class="dep-card" data-sid="sentry-browser" href="./sentry-browser.html"><span class="dep-card__name">Sentry Browser SDK</span><span class="dep-card__host">browser.sentry-cdn.com</span><span class="dep-card__foot"></span></a>
+            <a class="dep-card" data-sid="posthog-js" href="./posthog-js.html"><span class="dep-card__name">PostHog JS</span><span class="dep-card__host">us-assets.i.posthog.com</span><span class="dep-card__foot"></span></a>
           </div>
         </div>
 
         <div class="cat-block reveal">
-          <h3 class="cat-block__label">Maps, media, embeds <small>3 dependencies</small></h3>
+          <h3 class="cat-block__label">Maps, media, embeds <small>4 dependencies</small></h3>
           <div class="dep-grid">
             <a class="dep-card" data-sid="youtube" href="./youtube-embed.html"><span class="dep-card__name">YouTube embed</span><span class="dep-card__host">www.youtube.com</span><span class="dep-card__foot"></span></a>
             <a class="dep-card" data-sid="google-maps" href="./google-maps.html"><span class="dep-card__name">Google Maps</span><span class="dep-card__host">maps.googleapis.com</span><span class="dep-card__foot"></span></a>
             <a class="dep-card" data-sid="vimeo" href="./vimeo-embed.html"><span class="dep-card__name">Vimeo embed</span><span class="dep-card__host">player.vimeo.com</span><span class="dep-card__foot"></span></a>
+            <a class="dep-card" data-sid="mapbox-gl" href="./mapbox-gl.html"><span class="dep-card__name">Mapbox GL JS</span><span class="dep-card__host">api.mapbox.com</span><span class="dep-card__foot"></span></a>
+          </div>
+        </div>
+
+        <div class="cat-block reveal">
+          <h3 class="cat-block__label">Payments &amp; checkout <small>3 dependencies</small></h3>
+          <div class="dep-grid">
+            <a class="dep-card" data-sid="stripe-js" href="./stripe-js.html"><span class="dep-card__name">Stripe.js</span><span class="dep-card__host">js.stripe.com</span><span class="dep-card__foot"></span></a>
+            <a class="dep-card" data-sid="paypal-sdk" href="./paypal-sdk.html"><span class="dep-card__name">PayPal JS SDK</span><span class="dep-card__host">www.paypal.com</span><span class="dep-card__foot"></span></a>
+            <a class="dep-card" data-sid="paddle-js" href="./paddle-js.html"><span class="dep-card__name">Paddle.js (v2)</span><span class="dep-card__host">cdn.paddle.com</span><span class="dep-card__foot"></span></a>
+          </div>
+        </div>
+
+        <div class="cat-block reveal">
+          <h3 class="cat-block__label">Public JS &amp; asset CDNs <small>3 dependencies</small></h3>
+          <div class="dep-grid">
+            <a class="dep-card" data-sid="jsdelivr" href="./jsdelivr.html"><span class="dep-card__name">jsDelivr CDN</span><span class="dep-card__host">cdn.jsdelivr.net</span><span class="dep-card__foot"></span></a>
+            <a class="dep-card" data-sid="unpkg" href="./unpkg.html"><span class="dep-card__name">unpkg CDN</span><span class="dep-card__host">unpkg.com</span><span class="dep-card__foot"></span></a>
+            <a class="dep-card" data-sid="cdnjs" href="./cdnjs.html"><span class="dep-card__name">cdnjs (Cloudflare)</span><span class="dep-card__host">cdnjs.cloudflare.com</span><span class="dep-card__foot"></span></a>
+          </div>
+        </div>
+
+        <div class="cat-block reveal">
+          <h3 class="cat-block__label">Support, forms &amp; scheduling <small>3 dependencies</small></h3>
+          <div class="dep-grid">
+            <a class="dep-card" data-sid="intercom-messenger" href="./intercom-messenger.html"><span class="dep-card__name">Intercom Messenger</span><span class="dep-card__host">widget.intercom.io</span><span class="dep-card__foot"></span></a>
+            <a class="dep-card" data-sid="hubspot-forms" href="./hubspot-forms.html"><span class="dep-card__name">HubSpot Forms v2</span><span class="dep-card__host">js.hsforms.net</span><span class="dep-card__foot"></span></a>
+            <a class="dep-card" data-sid="calendly-widget" href="./calendly-widget.html"><span class="dep-card__name">Calendly Widget</span><span class="dep-card__host">assets.calendly.com</span><span class="dep-card__foot"></span></a>
+          </div>
+        </div>
+
+        <div class="cat-block reveal">
+          <h3 class="cat-block__label">AI, LLM &amp; model gateways <small>1 dependency</small></h3>
+          <div class="dep-grid">
+            <a class="dep-card" data-sid="huggingface-hub" href="./huggingface-hub.html"><span class="dep-card__name">Hugging Face Hub</span><span class="dep-card__host">huggingface.co</span><span class="dep-card__foot"></span></a>
+          </div>
+        </div>
+
+        <div class="cat-block reveal">
+          <h3 class="cat-block__label">Consent, privacy &amp; experimentation <small>2 dependencies</small></h3>
+          <div class="dep-grid">
+            <a class="dep-card" data-sid="onetrust" href="./onetrust.html"><span class="dep-card__name">OneTrust (CookieLaw)</span><span class="dep-card__host">cdn.cookielaw.org</span><span class="dep-card__foot"></span></a>
+            <a class="dep-card" data-sid="cookiebot" href="./cookiebot.html"><span class="dep-card__name">Cookiebot CMP</span><span class="dep-card__host">consent.cookiebot.com</span><span class="dep-card__foot"></span></a>
+          </div>
+        </div>
+
+        <div class="cat-block reveal">
+          <h3 class="cat-block__label">Realtime, push &amp; client BaaS <small>1 dependency</small></h3>
+          <div class="dep-grid">
+            <a class="dep-card" data-sid="pusher-js" href="./pusher-js.html"><span class="dep-card__name">Pusher Channels</span><span class="dep-card__host">js.pusher.com</span><span class="dep-card__foot"></span></a>
           </div>
         </div>
 
@@ -246,7 +302,8 @@
     </div>
   </footer>
 
-  <script src="../public/assets/home.js?v=20261001c"></script>
-  <script src="../public/assets/catalog.js?v=20261001c"></script>
+  <script src="../public/assets/categories.js?v=20261226a"></script>
+  <script src="../public/assets/home.js?v=20261226a"></script>
+  <script src="../public/assets/catalog.js?v=20261226a"></script>
 </body>
 </html>

@@ -35,6 +35,8 @@
     a.appendChild(el('span', svc.domain, 'dep-card__host'));
     var foot = el('span', null, 'dep-card__foot');
     foot.appendChild(el('span', 'community', 'dep-card--badge'));
+    var catLabel = (window.StackCategories && window.StackCategories.label(svc.category)) || svc.category;
+    if (catLabel) foot.appendChild(el('span', catLabel, 'dep-card--badge'));
     foot.appendChild(verdictChip(verdict || 'Reachable', verdict ? null : 'awaiting run', !verdict));
     a.appendChild(foot);
     return a;
